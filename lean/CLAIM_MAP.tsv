@@ -1,0 +1,69 @@
+paper_claim	paper_lines	lean_declaration	scope_class	scope_notes
+Theorem 3.1, DNN containment under H0	119-140	RnaCone.thm3_1	PROVED	H0 as the read law: any probability measure on [0,inf) for the dose, rates k_i >= 0, read-through q_i in (0,1].
+Theorem 3.2(1), Slater point	142-152,172	RnaCone.thm3_2_slater	PROVED	For any eps > 0 with 2 eps < u_i.
+Theorem 3.2(1), the minimum (2) is attained	146-152	RnaCone.thm3_2_attained	PROVED	Positive caps and positive standard errors.
+Theorem 3.2(1), on the coverage event t*(u(alpha)) <= z	153-161,172	RnaCone.thm3_2_on_coverage	PROVED	The true (p, C) in the joint box and a representation of C in F_DNN(p) (from Theorem 3.1).
+Theorem 3.2(1), familywise Type-I error <= alpha	153-161	RnaCone.thm3_2_type_one	PROVED	Any probability space; coverage probability at least 1 - alpha.
+Theorem 3.2(1), caps at level alpha_0: union bound alpha' + alpha_0	161	RnaCone.thm3_2_union_bound	PROVED	Any measure; the two miss probabilities bounded.
+Theorem 3.2(1), universal caps 1/4 and cap-free cone	161	RnaCone.thm3_2_universal_caps	PROVED	On the covariance box both program values are at most z.
+Theorem 3.2(2), tau_chem <= tau_obs	162	RnaCone.thm3_2_tau_chem_le_obs	PROVED	Any measure; Y = max(X, E).
+Theorem 3.2(2), read-filter boundary lemma (4) and diagonal bound	162-168,173-179	RnaCone.thm3_2_filter_bound	PROVED	[0,1]-valued variables, any measurable event with tau < 1 (tau = 0 included).
+Theorem 3.2(1), weak duality for (2)	152	RnaCone.thm3_2_weak_duality	PROVED	Positive caps and standard errors, far pairs i < j.
+Theorem 3.2(1), strong duality, dual normalization, zero dual	152	RnaCone.thm3_2_strong_duality	PROVED	As above; dual attained.
+Remark 3.3, t*(infinity) = Z_orth and diagonally dominant completion	182-185	RnaCone.rem3_3_free_eq_orth	PROVED	Far pairs i < j with positive standard errors.
+Remark 3.3, diagonally dominant PSD completion	184	RnaCone.rem3_3_completion	PROVED	Symmetric matrix with nonnegative off-diagonal entries.
+Theorem 3.4(1), survival-ratio inversion (5)	191-196,234	RnaCone.thm3_4_survival_ratio	PROVED	X and E independent as vectors under the survivor law; E arbitrarily correlated within.
+Theorem 3.4(1), first order p_i = 1 - r_i	197-199	RnaCone.thm3_4_first	PROVED	As above, positive untreated denominator.
+Theorem 3.4(1), second order (6)	200-202	RnaCone.thm3_4_second	PROVED	Mathlib covariance; positive P_00^untr(i,j).
+Theorem 3.4(1), third order (7)	203-206	RnaCone.thm3_4_third	PROVED	Directly integrated third central moment, pairwise distinct sites.
+Theorem 3.4(1), no chemistry gives p = C = T = 0	208	RnaCone.thm3_4_zero_signal	PROVED	X = 0 almost surely.
+Theorem 3.4(1), finite-sample plug-in advice	208		NOT COUNTED	NOT COUNTED: estimation procedure, no mathematical claim.
+Theorem 3.4(2)(a), independent pre-RT errors preserve Theorem 3.1 on observed calls	209	RnaCone.thm3_4_pre_rt_independent	PROVED	Pre-RT observed-call product law encoded as the starting law (Defs/Extra.lean); background rates e_i in [0,1].
+Theorem 3.4(2)(b), TV bound (8)	209-216,234	RnaCone.thm3_4_tv_bound	PROVED	Finite laws of X and E, each conditioned on its own survival; the pre-RT law is their product reweighted by Psi (the survivor reweighting is the starting law).
+Theorem 3.4(2)(b), first-order sparse expansion of (8)	216		not formalized	First-order sparse expansion of (8); the exact bound (8) is proved in its own row.
+Theorem 3.4(2)(b), covariance perturbation bounds (9) and (10)	216-229,234	RnaCone.thm3_4_cov_perturbation	PROVED	Same finite laws; positive P_00^untr(i,j).
+Theorem 3.5(1), exact covariance under M_all >= 2	241-245,270	RnaCone.thm3_5_formula	PROVED	Fixed dose: independent Bernoulli sites (product law).
+Theorem 3.5(1), bracket identity	246	RnaCone.thm3_5_bracket	PROVED	Algebraic identity for every rate vector.
+Theorem 3.5(1), strict negativity for L >= 3	246,270	RnaCone.thm3_5_strict_neg	PROVED	All rates in (0,1).
+Theorem 3.5(1), caveat (i): L = 2 gives 0	251	RnaCone.thm3_5_two_sites	PROVED	Rates in (0,1].
+Theorem 3.5(1), Poisson limit and its sign	247-250,270	RnaCone.thm3_5_poisson_limit	PROVED	Uniform in all positive rate vectors with total lambda and every rate at most eta.
+Theorem 3.5(1), diffuse small-lambda asymptotic	251,270	RnaCone.thm3_5_diffuse_limit	PROVED	Uniform in positive rate vectors with total at most eta and every rate at most eta times the total.
+Theorem 3.5(1), L = 3 equal rates: limit -1/9	251	RnaCone.thm3_5_three_equal_limit	PROVED	
+Theorem 3.5(1), caveat (ii): dose dispersion can offset the bias	251		not formalized	Caveat (ii): heterogeneous dose can partially offset or reverse the fixed-dose bias; no example formalized.
+Theorem 3.5(2), observability	252	RnaCone.thm3_5_observable	PROVED	Any m0.
+Theorem 3.5(2), decomposition for m0 = 2	253-255	RnaCone.thm3_5_decomposition	PROVED	Disjoint union of three events.
+Theorem 3.5(3)(a), L2O nonnegativity, any event not looking at i, j	256-260,270	RnaCone.thm3_5_l2o_general	PROVED	Covers m0 <= M_-ij and m0 <= M_-ij <= M_max - 2. The sign in (11) is the covered part.
+Theorem 3.5(3)(a), C_ij^L2O >= 0	256-260	RnaCone.thm3_5_l2o	PROVED	Instance m0 <= M_-ij.
+Theorem 3.5(3)(b), pre-RT regime	261-265,270	RnaCone.thm3_5_l2o_observed_pre	PROVED	Observed-call product law encoded as the starting law; any event not looking at i, j.
+Theorem 3.5(3)(b), post-RT regime	261-265,270	RnaCone.thm3_5_l2o_observed_post	PROVED	As above.
+Theorem 3.5(3)(b), coordinate independence alone does not suffice	265		not formalized	Negative remark; no counterexample formalized.
+Theorem 3.5(3), inclusive upper cap gives strictly negative covariance	265,270	RnaCone.thm3_5_inclusive_cap	PROVED	Fixed dose, rates in (0,1), m0 + 1 <= M_max < L, m0 <= L - 2.
+Theorem 3.5(3), boundary M_max = m0 gives covariance 0	265,270	RnaCone.thm3_5_inclusive_cap_boundary	PROVED	Read on events of positive mass.
+Theorem 3.5(3), strong dose dispersion can give positive covariance	265		not formalized	Existence remark; no example formalized.
+Theorem 3.7, Laplace transform: strict decrease, continuity, limit, inverse	284-285,299	RnaCone.thm3_7_laplace	PROVED	Zero-dose atom a < 1.
+Theorem 3.7, degenerate case nu = delta_0	284	RnaCone.thm3_7_degenerate	PROVED	
+Theorem 3.7(1), Laplace-frailty identity	286,299	RnaCone.thm3_7_frailty	PROVED	q_i = 1.
+Theorem 3.7(2), isoreactivity monotonicity	287-292	RnaCone.thm3_7_isoreactivity	PROVED	q_i = 1; no assumption on a.
+Theorem 3.7(2), product equality forces a point mass	293	RnaCone.thm3_7_point_mass	PROVED	q_i = 1.
+Theorem 3.7(2), localized unfolding exits the family	293	RnaCone.thm3_7_point_mass; RnaCone.thm3_7_isoreactivity	PROVED	Interpretive sentence covered by the two rows named here.
+Theorem 3.7(3), RT-dropoff envelope	294	RnaCone.thm3_7_envelope	PROVED	
+Theorem 3.7(3), dose-grid bound k Delta/2	294	RnaCone.thm3_7_dose_grid	PROVED	Any measurable node map within Delta/2.
+Theorem 3.7(3), nearest node of a uniform grid	294	RnaCone.thm3_7_uniform_grid	PROVED	Coverage link for the grid bound.
+Theorem 3.7(3), rate-grid bound d_max Delta/2	294	RnaCone.thm3_7_rate_grid	PROVED	
+Theorem 3.8, twin invariance of mean and off-diagonal covariance	306-313	RnaCone.thm3_8_twins	PROVED	Two-state read law; either sign; any w' in (0,1).
+Theorem 3.8, label swap	313	RnaCone.thm3_8_label_swap	PROVED	
+Theorem 3.8, non-degenerate feasibility interval	313,317	RnaCone.thm3_8_interval	PROVED	Positive branch, interior profiles.
+Theorem 3.9, occupancy invariant and inversion formulas	322-339	RnaCone.thm3_9_occupancy	PROVED	Disjoint blocks (delta-separation implies disjointness) with nonzero projected contrasts alpha_A, alpha_B, alpha_C.
+Theorem 3.9, Delta G interpretation and sample splitting	340		not formalized	Delta G interpretation (physics) and the sample-splitting bias and consistency statements of the last paragraph.
+Corollary 3.10, kappa >= 1 with equality iff D constant	353-356,360	RnaCone.cor3_10_kappa	PROVED	
+Corollary 3.10, Gamma_orth = kappa Gamma and log-odds bound	349-356	RnaCone.cor3_10_gamma_orth	PROVED	Linear-dose two-state law, mean-orthogonal weights.
+Corollary 3.11, bridge sign	365-368	RnaCone.cor3_11_bridge_sign	PROVED	Any real weights, w in (0,1).
+Corollary 3.11, interpretive sentences	369		not formalized	Nonlinear dose saturation with signed weights can also give a negative bridge product; inference guidance; no example formalized.
+Theorem 3.12, KL monotone on (0,a) with limits	399,405	RnaCone.thm3_12_kl	PROVED	
+Theorem 3.12, truncation threshold mu_trunc	394,399,405	RnaCone.thm3_12_trunc	PROVED	Unique root and the constraint equivalence on (0,a).
+Theorem 3.12, inclusive boundary mu_trunc = tau^(1/L_act)	399,405	RnaCone.thm3_12_trunc_boundary	PROVED	
+Theorem 3.12, interval optimization (15)	394-398,405	RnaCone.thm3_12_optimum	PROVED	SNR factor mu^(3/2) exp(-(1/2)(1-q)L_act mu).
+Theorem 3.12, c_3 > 0	381	RnaCone.thm3_12_c3_pos	PROVED	Nonempty blocks, signs +-1, 0 < delta_rel < min(1/w, 1/(1-w)).
+Theorem 3.12, O(mu) variance surrogate and the two scaling regimes	376-392,399		not formalized	Asymptotic surrogate expansions.
+Sections 4-5, statistical procedures and experiments	408-604		NOT COUNTED	NOT COUNTED: procedures and data.
+Section 7, open questions and conjecture	612-630		NOT COUNTED	NOT COUNTED: not claims.
