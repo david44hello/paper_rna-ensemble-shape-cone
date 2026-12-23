@@ -1,0 +1,476 @@
+version: v0.4
+project:
+  name: >-
+    How one RNA shape can fake several states: covariance cones, truncation bias and third-order invariants
+  description: >-
+    86 compared theorems on the law of single-molecule RNA probing reads, vectors of mutation calls. (1) A rigid
+    RNA, under any dose law, any rates and any read-through probabilities in (0, 1], has the off-diagonal
+    covariances of a matrix in the variance-capped doubly nonnegative cone. The semidefinite program for this cone
+    with positive caps and standard errors has an attained optimum and strong duality. With a confidence box of
+    coverage 1 - alpha the test rejects a rigid RNA with probability at most alpha. Without caps the value of the
+    program is the largest standardized negative covariance, or 0. A read filter that discards the fraction tau < 1
+    changes the rescaled covariances by at most tau(1+tau)/(1-tau). (2) Background errors that are independent of
+    the chemistry among the surviving reads are removed exactly at all orders, for site sets that are error-free
+    with positive probability. For errors before reverse transcription, independent of the chemistry, there are
+    total variation and covariance bounds. (3) At a fixed dose with at least three sites and rates in (0, 1),
+    conditioning on at least two mutations makes every covariance strictly negative, with its Poisson and diffuse
+    limits. At fixed dose with rates in (0, 1), an inclusive upper cap M_max gives a strictly negative covariance of
+    the two focal sites if m_0 + 1 <= M_max < L and m_0 + 2 <= L. Conditioning on an event of positive probability
+    that does not look at the two sites leaves the covariance of a rigid RNA nonnegative under any dose law. (4) At
+    perfect read-through the zero-mutation probabilities are values of one Laplace transform, which excludes a
+    positive covariance of one pair together with a zero covariance of another reactive pair. Dose laws and rate
+    mixtures on bounded intervals can be replaced by laws on a grid with an explicit error. (5) Means and pair
+    covariances of a two-state switch with rates in (0, 1) do not determine its state fraction, and if the two
+    profiles differ, the fractions of all its twins are two reflected intervals. A cumulant ratio of three disjoint
+    blocks determines the fraction up to relabeling, at a uniform dose and with nonzero projected contrasts. If
+    blocks and weights are chosen on other reads, the plug-in moments have explicit bias factors, and they converge
+    almost surely. In the linear-dose regime with mean-orthogonal weights a dose spread multiplies the ratio by a
+    factor of at least 1, which three reactive sites that do not switch calibrate. The product of the three bridges
+    between disjoint blocks of a uniform-dose switch is nonnegative, and for a rigid RNA with a saturating response
+    it can be negative. (6) For small modification rates: the leading variance and signal of the three-block
+    statistic, for state fractions other than 1/2 the unique optimal rate of the exponential-survival surrogate
+    under a Chernoff constraint, and two scaling laws of this surrogate for larger panels. No result of others is a
+    hypothesis.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.PR, math.ST, q-bio.BM]
+  msc2020: [62P10, 92C40, 90C22, 60E15]
+sources:
+- title: "Math Exposes How One RNA Shape Can Fake Several States"
+  authors: [Dave Goel]
+  id: "10.5281/zenodo.25327591"
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25327591
+  relationship: formalizes
+  note: >-
+    Preprint, December 2026. The formalization covers the theorems, corollaries and containment statements of Section 3.
+    WHAT_TO_READ.md lists four remarks that are not formalized.
+- title: "Tree cumulants and the geometry of binary tree models"
+  authors: [Piotr Zwiernik, Jim Q. Smith]
+  id: "10.3150/10-BEJ338"
+  type: paper
+  location: https://doi.org/10.3150/10-BEJ338
+  relationship: background
+  note: >-
+    Bernoulli 18 (2012), 290-321. The third-order identity for binary tree models that Theorem 3.9 uses for three
+    blocks. It is proved here.
+- title: "Families of multivariate distributions"
+  authors: [Albert W. Marshall, Ingram Olkin]
+  id: "10.1080/01621459.1988.10478671"
+  type: paper
+  location: https://doi.org/10.1080/01621459.1988.10478671
+  relationship: background
+  note: >-
+    J. Amer. Statist. Assoc. 83 (1988), 834-841. The frailty representation behind Theorem 3.7.
+related_formalizations: []
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RnaConeChallenge
+  solution_module: RnaConeSolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    How one RNA shape can fake several states
+  abstract: >-
+    Machine-checked proofs of the mathematical results of Section 3 of the source paper, on what the covariances and third moments of
+    single-molecule probing reads say about the number of shapes of an RNA: a covariance cone for rigid molecules
+    with a calibrated semidefinite test, exact removal of background errors, the negative bias of truncated
+    archives and its repair by leaving two sites out, a Laplace-transform obstruction, the failure of pair
+    statistics to determine a two-state fraction, a third-order invariant that determines it up to relabeling at a
+    uniform dose, and the optimal modification rate of a surrogate for small rates. No result of others is assumed.
+status:
+  completeness: complete
+  scope: >-
+    The 86 compared theorems are the proved parts of Theorems 3.1, 3.2, 3.4, 3.5, 3.7, 3.8, 3.9 and 3.12,
+    Corollaries 3.10 and 3.11 and Remark 3.3 of the paper, and one theorem that derives the read laws from the model of Section 2.
+    Seven further theorems are proved in the library only. They are steps to compared theorems or more general forms of them. The optimum and
+    the scaling laws of Theorem 3.12 are about the exponential-survival surrogate, as in the paper. Not
+    formalized are Remark 3.6 (the covariances of all pairs after leaving two sites out need not form one positive
+    semidefinite matrix), the interpretation of the log-odds as a free energy, the remark that errors outside the linear
+    regime have no universal sign, and the distance between the surrogate and the exact survival, about which the
+    paper makes no claim. The statistical procedures and the data of the paper are outside the scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: []
+    tool_setup: Written with the help of AI.
+fidelity:
+  divergences: >-
+    Six conditions are more precise than in the first version of the paper: a positive probability of the
+    event in Theorem 3.5 (1), a reactive pair in Theorem 3.7 (2), a grid that reaches the largest dose in Theorem
+    3.7 (3), two reflected intervals of twins in Theorem 3.8, the growth of the product of the block sizes and the
+    sign in the exponent of the read depth in Theorem 3.12 (a), and three sites that do not switch in Corollary
+    3.10. AUDIT_NOTES.md explains them, and CLAIM_MAP.tsv lists the conditions of each theorem.
+review:
+  status: agent-reviewed
+  reviewers: []
+  notes: >-
+    The statements were compared with the paper, and the proofs were checked with Lean's kernel and
+    lake comparator.
+alignment:
+  namespace: RnaCone
+  statements:
+  - source: "Section 2: the laws of the surviving reads. Given the dose. Independent adducts, a background with independent sites, Y = max(X, E), and read-through with probability q_l for each called site give the product weights of the other theorems."
+    lean: RnaCone.def2_1_read_laws
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.1: containment in F_DNN(p^chem). Under H0: any dose law on [0, inf), rates k_i >= 0, read-through q_i in (0, 1]."
+    lean: RnaCone.thm3_1
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.2 (1): the Slater point. For every eps > 0 with 2 eps < u_i for all i."
+    lean: RnaCone.thm3_2_slater
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.2 (1): the infimum (2) is attained. Positive caps and positive standard errors."
+    lean: RnaCone.thm3_2_attained
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.2 (1): weak duality. Positive caps and standard errors, far pairs i < j."
+    lean: RnaCone.thm3_2_weak_duality
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.2 (1): strong duality, normalization of the dual, the zero dual. Positive caps and standard errors, far pairs i < j. The dual optimum is attained."
+    lean: RnaCone.thm3_2_strong_duality
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.2 (1): the caps (3) are attained and positive. If the clipped interval has positive length. This holds for z sigma > 0 and an estimate in [0, 1], and also on the coverage event for p^chem in (0, 1)."
+    lean: RnaCone.thm3_2_caps
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.2 (1): t*(u(alpha)) <= z on the coverage event. For a point (p, C) of the box with a representation of C in F_DNN(p). Read backwards: if t* > z, no point of the box has one."
+    lean: RnaCone.thm3_2_on_coverage
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.2 (1): familywise Type-I error under H0. Under H0: any dose law on [0, inf), rates k_i >= 0, read-through q_i in (0, 1]. Positive standard errors, far pairs i < j, a measurable coverage event with probability at least 1 - alpha. An empty clipped interval counts as a rejection."
+    lean: RnaCone.thm3_2_null_type_one
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.2 (1): the union bound for caps at another level. Under H0: any dose law on [0, inf), rates k_i >= 0, read-through q_i in (0, 1]. Positive standard errors, far pairs i < j, error levels >= 0. An empty clipped interval counts as a rejection."
+    lean: RnaCone.thm3_2_null_union_bound
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.2 (1): the caps 1/4 and the cap-free cone. On the covariance box, for (p, C) with a representation in F_DNN(p)."
+    lean: RnaCone.thm3_2_universal_caps
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.2 (2): tau_chem <= tau_obs. For a cap on the number of mutated sites and Y = max(X, E)."
+    lean: RnaCone.thm3_2_tau_chem_le_obs
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.2 (2): the read-filter lemma (4) with the diagonal bound. For [0, 1]-valued variables and a measurable event with tau < 1, if the covariances before the filter have a representation in F_DNN(p)."
+    lean: RnaCone.thm3_2_filter_bound
+    module: RnaConeChallenge
+    status: proved
+  - source: "Remark 3.3: population containment. For every read law with positive total weight. It lies in the cone if its off-diagonal covariances are nonnegative."
+    lean: RnaCone.rem3_3_population
+    module: RnaConeChallenge
+    status: proved
+  - source: "Remark 3.3: the diagonally dominant completion. For a symmetric matrix with nonnegative off-diagonal entries."
+    lean: RnaCone.rem3_3_completion
+    module: RnaConeChallenge
+    status: proved
+  - source: "Remark 3.3: t*(infinity) = Z_orth. Far pairs i < j with positive standard errors."
+    lean: RnaCone.rem3_3_free_eq_orth
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.4 (1): the survival-ratio inversion (5). X and E are independent as vectors under the law of the surviving reads, E with any correlations. The control library has the background law of these reads. Positive untreated denominator."
+    lean: RnaCone.thm3_4_survival_ratio
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.4 (1): first order. As above, for one site."
+    lean: RnaCone.thm3_4_first
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.4 (1): second order (6). As above, for two different sites."
+    lean: RnaCone.thm3_4_second
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.4 (1): third order (7). For three different sites. The third central moment is an integral."
+    lean: RnaCone.thm3_4_third
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.4 (1): no chemistry gives p = C = T = 0. If X = 0 almost surely. The background may be correlated in any way."
+    lean: RnaCone.thm3_4_zero_signal
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.4 (2) (a): independent errors before reverse transcription keep Theorem 3.1. Under H0: any dose law on [0, inf), rates k_i >= 0, read-through q_i in (0, 1]. Background rates in [0, 1]."
+    lean: RnaCone.thm3_4_pre_rt_independent
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.4 (2) (b): the law of the treated reads. X and E independent before reverse transcription, any two laws, q_l in (0, 1]."
+    lean: RnaCone.thm3_4_pre_law
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.4 (2) (b): the bound (8). For two laws, each conditioned on its own survival, and q_l in (0, 1]."
+    lean: RnaCone.thm3_4_tv_bound
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.4 (2) (b): the first-order form of (8). As above. The rest is at most prod q_l^(-1) times the probability of at least two adducts."
+    lean: RnaCone.thm3_4_first_order
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.4 (2) (b): the covariance bounds (9) and (10). As above, for two different sites with a positive untreated zero probability."
+    lean: RnaCone.thm3_4_cov_perturbation
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.5 (1): the exact covariance among the reads with at least two mutations. Fixed dose: independent sites with rates in [0, 1]. The event has positive probability."
+    lean: RnaCone.thm3_5_formula
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.5 (1): the bracket. For all rates in [0, 1]."
+    lean: RnaCone.thm3_5_bracket
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.5 (1): strictly negative covariance. Fixed dose, at least three sites, all rates in (0, 1)."
+    lean: RnaCone.thm3_5_strict_neg
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.5 (1): the Poisson limit and its sign. Uniform over all positive rate vectors with total lambda > 0 and every rate at most eta."
+    lean: RnaCone.thm3_5_poisson_limit
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.5 (1): the diffuse small-rate limit. Uniform over all positive rate vectors with total at most eta and every rate at most eta times the total."
+    lean: RnaCone.thm3_5_diffuse_limit
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.5 (1): the limit -1/9 for three equal rates. L = 3."
+    lean: RnaCone.thm3_5_three_equal_limit
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.5 (1) (i): two sites give 0. Rates in (0, 1]."
+    lean: RnaCone.thm3_5_two_sites
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.5 (1) (ii): a spread of the dose can reverse the sign. An existence statement with four sites and q = 1."
+    lean: RnaCone.thm3_5_dose_spread_reverses
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.5 (2): observability. For every m0."
+    lean: RnaCone.thm3_5_observable
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.5 (2): the decomposition. m0 = 2. The union is disjoint."
+    lean: RnaCone.thm3_5_decomposition
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.1 (proof) and Theorem 3.5 (3) (a): the covariance as a covariance of response curves, the equality in (11). Under H0: any dose law on [0, inf), rates k_i >= 0, read-through q_i in (0, 1]. For every event of positive probability that does not look at the two sites."
+    lean: RnaCone.thm3_5_dose_identity
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.5 (3) (a): nonnegative covariance for every event that does not look at the two sites. Under H0: any dose law on [0, inf), rates k_i >= 0, read-through q_i in (0, 1]. The event has positive probability. It covers m0 <= M_(-ij) and m0 <= M_(-ij) <= M_max - 2."
+    lean: RnaCone.thm3_5_l2o_general
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.5 (3) (a): the leave-two-out covariance is nonnegative. Under H0: any dose law on [0, inf), rates k_i >= 0, read-through q_i in (0, 1]. The event has positive probability."
+    lean: RnaCone.thm3_5_l2o
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.5 (3) (b): the same identity for the observed calls. Under H0: any dose law on [0, inf), rates k_i >= 0, read-through q_i in (0, 1]. Background with independent sites, independent of the dose and the adducts, before or after reverse transcription. The event has positive probability."
+    lean: RnaCone.thm3_5_dose_identity_observed
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.5 (3) (b): observed calls, background before reverse transcription. As above."
+    lean: RnaCone.thm3_5_l2o_observed_pre
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.5 (3) (b): observed calls, background after reverse transcription. As above."
+    lean: RnaCone.thm3_5_l2o_observed_post
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.5 (3) (b): independent background sites alone are not enough. An existence statement with four sites, m0 = 2, a fixed dose and every read surviving."
+    lean: RnaCone.thm3_5_dependent_background
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.5 (3): an inclusive cap gives a strictly negative covariance. Fixed dose, rates in (0, 1), m0 + 1 <= M_max < L, m0 <= L - 2."
+    lean: RnaCone.thm3_5_inclusive_cap
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.5 (3): the boundary M_max = m0. Fixed dose, rates in (0, 1), m0 <= L - 2."
+    lean: RnaCone.thm3_5_inclusive_cap_boundary
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.5 (3): dose dispersion under an inclusive cap. An existence statement with L = 3, m0 = 0, M_max = 2 and q = 1."
+    lean: RnaCone.thm3_5_inclusive_cap_positive
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.7: the Laplace transform and its inverse. Zero-dose atom a < 1."
+    lean: RnaCone.thm3_7_laplace
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.7: the degenerate case. a = 1, q = 1."
+    lean: RnaCone.thm3_7_degenerate
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.7 (1): the Laplace-frailty identity. a < 1, q = 1."
+    lean: RnaCone.thm3_7_frailty
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.7 (2): isoreactivity monotonicity. q = 1, for every dose law."
+    lean: RnaCone.thm3_7_isoreactivity
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.7 (2): a product equality forces a point mass. q = 1, for one reactive pair."
+    lean: RnaCone.thm3_7_point_mass
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.7 (2): a rigid RNA lies in the family K_dose. q = 1."
+    lean: RnaCone.thm3_7_member
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.7 (2): localized unfolding leaves the family. Positive covariance of one pair, zero covariance of a second pair that is reactive."
+    lean: RnaCone.thm3_7_exit
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.7 (3): the read-through envelope. k >= 0, d >= 0, q in (0, 1]."
+    lean: RnaCone.thm3_7_envelope
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.7 (3): the finite dose grid. Doses in [0, d_max]. The last node is at least d_max - Delta/2."
+    lean: RnaCone.thm3_7_finite_grid
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.7 (3): the finite rate grid. Rates in [k_min, k_max], k_min >= 0. The last node is at least k_max - Delta/2."
+    lean: RnaCone.thm3_7_finite_rate_grid
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.8: the twins have the same means and pair covariances. Profiles in (0, 1), both signs, every feasible w'. The set of feasible w' stands below."
+    lean: RnaCone.thm3_8_twins
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.8: the label swap. w in (0, 1)."
+    lean: RnaCone.thm3_8_label_swap
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorems 3.8 and 3.9: the covariances and third central moments of a switch. Rates in [0, 1], different sites."
+    lean: RnaCone.thm3_8_cumulants
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.8: the set of all twins is two reflected closed intervals. Profiles in (0, 1) that are not equal."
+    lean: RnaCone.thm3_8_all_twins
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.8: the case without a contrast. Equal profiles in (0, 1), w in (0, 1)."
+    lean: RnaCone.thm3_8_no_contrast
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.8: pair statistics do not identify w or the size of the log-odds. Profiles in (0, 1), equal or not."
+    lean: RnaCone.thm3_8_not_identified
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.9: the invariant (12) and the inversion (13). Disjoint blocks with nonzero projected contrasts. Blocks that are delta-separated are disjoint."
+    lean: RnaCone.thm3_9_occupancy
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.9: sample splitting. Independent reads with one law. Blocks and weights are any function of the first reads. The factors are (n-1)(n-2)/n^2 for the third moment and (n-1)/n for a covariance."
+    lean: RnaCone.thm3_9_held_out
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.9: consistency of the plug-in moments. Independent reads with one law, almost surely."
+    lean: RnaCone.thm3_9_consistent
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.9: consistency of the survival ratios. Independent treated reads with one law, independent untreated reads with one law, positive untreated zero probability, both numbers of reads grow."
+    lean: RnaCone.thm3_9_ratio_consistent
+    module: RnaConeChallenge
+    status: proved
+  - source: "Corollary 3.10: kappa_dose >= 1, with equality only for a constant dose. D > 0 almost surely with a finite third moment."
+    lean: RnaCone.cor3_10_kappa
+    module: RnaConeChallenge
+    status: proved
+  - source: "Corollary 3.10: Gamma_orth = kappa_dose Gamma and the bound for the log-odds. D > 0 almost surely with a finite third moment, linear dose response with rates in [0, 1], mean-orthogonal weights, nonzero projected contrasts, disjoint blocks."
+    lean: RnaCone.cor3_10_gamma_orth
+    module: RnaConeChallenge
+    status: proved
+  - source: "Corollary 3.10: self-calibration of kappa_dose. As above, on three different sites that react and do not switch."
+    lean: RnaCone.cor3_10_self_calibration
+    module: RnaConeChallenge
+    status: proved
+  - source: "Corollary 3.11: the sign of the bridge product. Homogeneous-dose switch, disjoint blocks, any real weights."
+    lean: RnaCone.cor3_11_bridge_sign
+    module: RnaConeChallenge
+    status: proved
+  - source: "Corollary 3.11: a rigid RNA with a negative bridge product. An existence statement with six sites, the response 1 - exp(-k d) and q = 1."
+    lean: RnaCone.cor3_11_rigid_negative_bridge
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.12: the law of the surviving reads. Exact, for rates in [0, 1] and q in (0, 1)."
+    lean: RnaCone.thm3_12_survivor_law
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.12: thinning in the sparse regime. As mu -> 0+."
+    lean: RnaCone.thm3_12_thinning
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.12: w_surv = w_pre (1 + O(mu)). As mu -> 0+, w_surv in (0, 1) fixed."
+    lean: RnaCone.thm3_12_pre_fraction
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.12: the leading variance. As mu -> 0+, disjoint nonempty blocks of reactive sites, weights w_i = s_i, 0 < delta_rel < min(1/w, 1/(1-w))."
+    lean: RnaCone.thm3_12_variance
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.12: the leading signal, and the surrogate as the leading ratio. As above, w not 1/2. The number of surviving reads is the exponential surrogate."
+    lean: RnaCone.thm3_12_snr
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.12: c_3 > 0. Nonempty blocks, signs +1 or -1, 0 < delta_rel < min(1/w, 1/(1-w))."
+    lean: RnaCone.thm3_12_c3_pos
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.12: c_3 depends on the mean signs only, and its value if all signs are +1. Nonempty blocks."
+    lean: RnaCone.thm3_12_c3_composition
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.12: the Chernoff bound for the binomial tail. L_act >= 1, budget > 0, mu in (0, 1]."
+    lean: RnaCone.thm3_12_tail
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.12: the divergence decreases from infinity to 0. a in (0, 1]."
+    lean: RnaCone.thm3_12_kl
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.12: the root mu_trunc and the constraint. a in (0, 1], tau_max in (0, 1), below a."
+    lean: RnaCone.thm3_12_trunc
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.12: the boundary eta L = L_act. tau_max in (0, 1)."
+    lean: RnaCone.thm3_12_trunc_boundary
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.12: the unique optimum (15). All three cases of the Chernoff bound, w not 1/2, tau_max in (0, 1), q in (0, 1), all rates of both states in [0, 1] up to mu_max."
+    lean: RnaCone.thm3_12_design
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.12 (a): scaling at a fixed rate. w not 1/2. The product of the block sizes grows by beta^3, mu in (0, 1]. The read depth carries exp(+(1-q) Delta L mu)."
+    lean: RnaCone.thm3_12_fixed_rate
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.12 (b): scaling at a saturated hit budget. w not 1/2, the same number of reads. L_act mu is the same for both panels, and mu is at most 1 in both."
+    lean: RnaCone.thm3_12_saturated
+    module: RnaConeChallenge
+    status: proved
+  - source: "Theorem 3.12 (b): equal blocks are best. Three disjoint blocks inside L_act reactive sites."
+    lean: RnaCone.thm3_12_block_balance
+    module: RnaConeChallenge
+    status: proved
