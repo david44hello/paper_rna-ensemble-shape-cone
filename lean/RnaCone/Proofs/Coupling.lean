@@ -1,7 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import RnaCone.Defs.Extra
+public import RnaCone.Defs
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith

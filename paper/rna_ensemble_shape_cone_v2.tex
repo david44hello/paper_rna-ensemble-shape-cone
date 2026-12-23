@@ -8,6 +8,9 @@
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{microtype}
 \usepackage[dvipsnames]{xcolor}
+\usepackage{xurl,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
 \hypersetup{pdftitle={Math Exposes How One RNA Shape Can Fake Several States},pdfauthor={Dave Goel}}
 \setlength{\emergencystretch}{1.5em}
@@ -46,17 +49,22 @@
 \begin{document}
 
 \maketitle
+\thispagestyle{empty}
 
 \begin{center}
 \vspace{-1.2\baselineskip}
-\footnotesize First version: December 17, 2026. This version: December 17, 2026.
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25327592}{December 17, 2026}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/IONAG.GUDQY}{mathpreprints.org/IONAG.GUDQY}
 \end{center}
 \vspace{0.5\baselineskip}
 
 \begin{abstract}
-Single-molecule chemical probing of RNA (DMS-MaPseq and SHAPE-MaP) is widely used to detect alternative RNA conformations, but three effects can make one rigid structure look like several (variation of reagent dose between molecules, background errors masked by chemical adducts, and archival removal of reads with fewer than two mutations), and pairwise statistics cannot tell how much of each state is present. We prove that every rigid structure, under any dose distribution and any multiplicative reverse-transcription read-through, has a covariance matrix in an explicit doubly nonnegative cone, and we give strong-duality semidefinite tests calibrated over joint confidence boxes. An exact survival-ratio inversion removes arbitrarily correlated post-reverse-transcription background errors. At fixed dose, archival read filtering forces strictly negative covariances whenever at least three sites react, and leave-two-out conditioning restores nonnegativity. We also prove a Laplace-transform obstruction that separates local unfolding from dose variation, show that pairwise data cannot pin down a two-state population fraction, and give a scale-free third-order invariant that recovers the two-state occupancy at uniform dose up to relabeling, a rank-one sign test, and design rules for multi-reagent probing. In 100 hostile rigid-structure simulations the tests make no false calls, while standard two-component mixture fitting reports a spurious second state in all 40 cases tested. On public data they flag heterogeneity in all 11 treated adenine-riboswitch libraries analyzed and in HIV-1 RRE RNA in living T cells. Across 133 deep windows from five transcriptome-wide archives, leave-two-out conditioning cuts flagged windows from 123 to 34, of which 29 lie in one ATP-depleted human sample whose cause remains unresolved. The main mathematical results are verified in Lean.\footnotemark
+Single-molecule chemical probing of RNA (DMS-MaPseq and SHAPE-MaP) is widely used to detect alternative RNA conformations, but three effects can make one rigid structure look like several (variation of reagent dose between molecules, background errors masked by chemical adducts, and archival removal of reads with fewer than two mutations), and pairwise statistics cannot tell how much of each state is present. We prove that every rigid structure, under any dose distribution and any multiplicative reverse-transcription read-through, has a covariance matrix in an explicit doubly nonnegative cone, and we give strong-duality semidefinite tests calibrated over joint confidence boxes. An exact survival-ratio inversion removes arbitrarily correlated post-reverse-transcription background errors. At fixed dose, archival read filtering forces strictly negative covariances whenever at least three sites react, and leave-two-out conditioning restores nonnegativity. We also prove a Laplace-transform obstruction that separates local unfolding from dose variation, show that pairwise data cannot pin down a two-state population fraction, and give a scale-free third-order invariant that recovers the two-state occupancy at uniform dose up to relabeling, a rank-one sign test, and design rules for multi-reagent probing. In 100 hostile rigid-structure simulations the tests make no false calls, while standard two-component mixture fitting reports a spurious second state in all 40 cases tested. On public data they flag heterogeneity in all 11 treated adenine-riboswitch libraries analyzed and in HIV-1 RRE RNA in living T cells. Across 133 deep windows from five transcriptome-wide archives, leave-two-out conditioning cuts flagged windows from 123 to 34, of which 29 lie in one ATP-depleted human sample whose cause remains unresolved.\footnotemark[2]
 \end{abstract}
-\footnotetext{The conic results of Theorems 3.1 and 3.2 and Remark 3.3, the inversion and error bounds of Theorem 3.4, the truncation formulas, limits and covariance signs of Theorem 3.5, the transform results of Theorem 3.7, the population identities and bounds of Theorems 3.8 and 3.9 and Corollaries 3.10 and 3.11, and the threshold and interval optimum of Theorem 3.12 are proved in Lean 4 from Lean's three standard axioms alone and checked with lake comparator using nanoda 0.4.32. Lean source: \url{https://github.com/david44hello/paper_rna-ensemble-shape-cone/tree/v1/lean}}
+\footnotetext[1]{Public chronology (UTC; \href{https://mathpreprints.org/IONAG.GUDQY}{mathpreprints.org/IONAG.GUDQY} and \href{https://github.com/david44hello/paper_rna-ensemble-shape-cone/tree/main/timestamps}{timestamp proofs}): \\
+$\bullet$ \textbf{2026-12-17, 22:08 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25327592}{doi:10.5281/zenodo.25327592} (latest \href{https://doi.org/10.5281/zenodo.25327591}{25327591}) \textperiodcentered{} \href{https://github.com/david44hello/paper_rna-ensemble-shape-cone/tree/v1}{GitHub v1} \\
+$\bullet$ \textbf{2026-12-23, 11:35 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25457067}{doi:10.5281/zenodo.25457067} \textperiodcentered{} \href{https://github.com/david44hello/paper_rna-ensemble-shape-cone/tree/v2}{GitHub v2}}
+\footnotetext[2]{Lean~4 source: \url{https://github.com/david44hello/paper_rna-ensemble-shape-cone/tree/v2/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; registered on Palomar at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-23-000134&version=1}). All 86 compared statements (the read laws of Section~2, Theorems~\ref{thm:1a}, \ref{thm:1b}, \ref{thm:1c}, \ref{thm:1d}, \ref{thm:2}, \ref{thm:3a}, \ref{thm:3b} and~\ref{thm:4}, Corollaries~\ref{cor:3c} and~\ref{cor:3d}, and the containments of Remark~\ref{rem:psd_vs_orthant}) are proved unconditionally using only Lean's three standard axioms. How close the exponential surrogate in Theorem~\ref{thm:4} is to the exact survival, Remark~\ref{rem:l2o_scope}, the folding free energy in Theorem~\ref{thm:3b}, the sentence on ``no universal sign'' in Corollary~\ref{cor:3c}, and Sections~4 to~7 (procedures, simulations and data) are not formalized in Lean.}
+\setcounter{footnote}{2}
 
 \section{Introduction}
 \label{sec:intro}
@@ -77,7 +85,7 @@ In this work, we develop a model-free convex-conic and higher-order tensor diagn
 \begin{itemize}
 \item \textbf{Pillar I (Theorems~\ref{thm:1a}--\ref{thm:1d}):} We prove that every single rigid RNA structure under arbitrary nonnegative dose distribution $\nu(d)$ and arbitrary multiplicative RT read-through survival $q_i \in (0,1]$ generates a latent chemical covariance matrix inside the variance-capped doubly nonnegative convex feasible set $\Fdnn(p^{\mathrm{chem}}) \subseteq \Kdnn$ (Theorem~\ref{thm:1a}), yielding strong-duality SDP witnesses calibrated over any valid simultaneous joint confidence box $\mathcal{B}_{\mathrm{joint}}(\alpha)$ for $(p^{\mathrm{chem}}, C_{\Pdelta}^{\mathrm{chem}})$ alongside an explicit RT-truncation boundary lemma for hard mutation caps (Theorem~\ref{thm:1b}). We derive an all-order multiplicative-masking survival-ratio inversion recovering bias-free population chemical moments $M_S^{\mathrm{chem}}$, second-order covariances $C_{ij}^{\mathrm{chem}}$, and third-order cumulants $T_{ijk}^{\mathrm{chem}}$ under arbitrarily correlated post-RT background errors $E$, paired with denominator-propagated total-variation perturbation bounds for pre-RT lesions (Theorem~\ref{thm:1c}). Finally, we prove exact finite-$L$ ($L \ge 3$) strict negative bias under fixed-dose archival left-truncation ($\sum_\ell X_\ell \ge 2$) alongside its exact fixed-$\lambda$ Poisson limit and diffuse small-$\lambda$ asymptotic, and derive Leave-Two-Out (L2O) conditioning on $M_{-ij} \ge 2$ that restores dose- and RT-dropoff-immune entrywise FKG nonnegativity from pre-filtered archives (Theorem~\ref{thm:1d}).
 \item \textbf{Pillar II (Theorem~\ref{thm:2}):} To separate comonotone localized domain unfolding (which preserves positive covariances and lies inside $\Kdnn$) from global cell-to-cell dose heterogeneity, we establish a Laplace-frailty survival-function identity $\Kdose$ on $(a,1]$ ($a = \nu(\{0\}) < 1$) with zero-parameter isoreactivity monotonicity, finite-RT-dropoff envelopes, and a bounded-support Lipschitz grid-discretization bound.
-\item \textbf{Pillar III (Theorems~\ref{thm:3a}--\ref{thm:3b}, Corollaries~\ref{cor:3c}--\ref{cor:3d}):} We characterize the continuous one-parameter family of pairwise reactivity-blindness twins (Theorem~\ref{thm:3a}), adapt the classical binary-tripod third-cumulant occupancy identity~\cite{zwiernik2012tree} to background-inverted three-block RNA probing as $\Gamma = Q_{ABC}^2/(Q_{AB}Q_{AC}Q_{BC}) = (1-2w_{\mathrm{surv}})^2/(w_{\mathrm{surv}}(1-w_{\mathrm{surv}}))$ with $50/50$ sample splitting (Theorem~\ref{thm:3b}), prove a linear-dose H\"older dispersion bound $\kappa_{\mathrm{dose}} = (\E[D^3])^2/(\E[D^2])^3 \ge 1$ for mean-orthogonal weights (Corollary~\ref{cor:3c}), and establish a rank-1 sign obstruction $Q_{AB}Q_{AC}Q_{BC} < 0 \implies \rank(C^{\mathrm{chem}}) \ge 2$ (Corollary~\ref{cor:3d}).
+\item \textbf{Pillar III (Theorems~\ref{thm:3a}--\ref{thm:3b}, Corollaries~\ref{cor:3c}--\ref{cor:3d}):} We characterize the continuous one-parameter family of pairwise reactivity-blindness twins (Theorem~\ref{thm:3a}), adapt the classical binary-tripod third-cumulant occupancy identity~\cite{zwiernik2012tree} to background-inverted three-block RNA probing as $\Gamma = Q_{ABC}^2/(Q_{AB}Q_{AC}Q_{BC}) = (1-2w_{\mathrm{surv}})^2/(w_{\mathrm{surv}}(1-w_{\mathrm{surv}}))$ with $50/50$ sample splitting (Theorem~\ref{thm:3b}), prove a linear-dose H\"older dispersion bound $\kappa_{\mathrm{dose}} = (\E[D^3])^2/(\E[D^2])^3 \ge 1$ for mean-orthogonal weights (Corollary~\ref{cor:3c}), and establish a sign obstruction: $Q_{AB}Q_{AC}Q_{BC} < 0$ excludes every positive rank-one form $C_{ij} = w(1-w)\Delta_i\Delta_j$ ($i \neq j$) (Corollary~\ref{cor:3d}).
 \item \textbf{Pillar IV (Theorem~\ref{thm:4}):} We derive an analytical RT-thinned binomial surrogate for the optimal per-base chemical modification rate balancing triple-cumulant SNR against RT read-through survival and hard mutation truncation, distinguishing the fixed-per-base-rate regime ($\beta^{3/2}$ SNR / $\beta^3$ depth gain for four-base probing) from the saturated total-hit-budget AM--GM block-balancing regime.
 \item \textbf{Multi-kingdom experimental benchmarks:} We evaluate the framework across hostile synthetic controls and live public single-molecule datasets spanning bacterial riboswitches (\textit{V.~vulnificus} \textit{add} adenine titration and mutants~\cite{olson2022discovery}; \textit{L.~monocytogenes} SAM-I probed with four-base 1M7 SHAPE-MaP~\cite{hall2025template}), human viral RNAs (HIV-1 RRE in living human CD4$^+$ T cells, intact virions, \textit{in vitro} transcripts, and engineered variants~\cite{tomezsko2020determination}), and $37{,}929$ bacterial and human transcripts across five \textit{in vitro}/\textit{in vivo} DRACO archives~\cite{borovska2026identification}, corroborated by a second independent software implementation (re-run on a second host and included in the replay archive deposited with this paper) and public RCSB PDB crystal structures~\cite{serganov2004structural,zhang2014dramatic,stagno2017structures,jayaraman2014rna,jones2022crystal}.
 \end{itemize}
@@ -133,7 +141,7 @@ Under the single-structure null $\mathcal{H}_0$ with arbitrary nonnegative dose 
 \end{theorem}
 
 \begin{proof}
-Conditional on $D=d$, the coordinates $X_i^{\mathrm{chem}} \sim \operatorname{Bern}(r_i(d))$ are mutually independent. Conditioning on multiplicative read survival $\Surv = 1$ with $\Prob(\Surv=1 \mid X^{\mathrm{chem}}) = \prod_{i=1}^L q_i^{X_i^{\mathrm{chem}}}$ yields the factorized conditional mass function
+Conditional on $D=d$, the coordinates $X_i^{\mathrm{chem}} \sim \operatorname{Bern}(r_i(d))$ are mutually independent. Conditioning on multiplicative read survival $\Surv = 1$ with $\Prob(\Surv=1 \mid X^{\mathrm{chem}}) = \prod_{i=1}^L q_i^{X_i^{\mathrm{chem}}}$ (survival depends on the dose only through $X^{\mathrm{chem}}$) yields the factorized conditional mass function
 \[
   \Prob(X^{\mathrm{chem}} = x \mid D=d, \Surv=1)
   = \frac{\prod_{i=1}^L [q_i r_i(d)]^{x_i}[1-r_i(d)]^{1-x_i}}{\prod_{i=1}^L [1-(1-q_i)r_i(d)]}
@@ -169,7 +177,7 @@ be a simultaneous $(1-\alpha)$ joint confidence box for $(p^{\mathrm{chem}}, C_{
   u_i(\alpha) := \max_{p \in [\hat{p}_i - z_{\mathrm{joint}}(\alpha)\sigma_{p,i},\;\; \hat{p}_i + z_{\mathrm{joint}}(\alpha)\sigma_{p,i}] \,\cap\, [0,1]} p(1-p)
   \label{eq:ucap}
 \end{equation}
-(strictly positive whenever the clipped interval $[\hat{p}_i - z_{\mathrm{joint}}(\alpha)\sigma_{p,i},\; \hat{p}_i + z_{\mathrm{joint}}(\alpha)\sigma_{p,i}] \cap [0,1]$ has positive length---which holds for every $\hat{p}_i \in [0,1]$ with $\sigma_{p,i} > 0$, and on the coverage event $\mathcal{E}(\alpha)$ for every interior $p_i^{\mathrm{chem}} \in (0,1)$; if the intersection is a singleton $\{0\}$ or $\{1\}$, then $u_i(\alpha) = 0$, and if empty, $\mathcal{B}_{\mathrm{joint}}(\alpha)$ already excludes all valid $p\in[0,1]^L$). Then under $\mathcal{H}_0$, whenever $\Prob((p^{\mathrm{chem}}, C_{\Pdelta}^{\mathrm{chem}}) \in \mathcal{B}_{\mathrm{joint}}(\alpha)) \ge 1 - \alpha$, observing $t^*(\mathbf{u}(\alpha)) > z_{\mathrm{joint}}(\alpha)$ certifies that no $(p, C) \in \mathcal{B}_{\mathrm{joint}}(\alpha)$ admits a representation in $\Fdnn(p)$, with familywise Type-I error $\Prob_{\mathcal{H}_0}(t^*(\mathbf{u}(\alpha)) > z_{\mathrm{joint}}(\alpha)) \le \alpha$. Note that if the caps $\mathbf{u}(\alpha_0)$ are held fixed at a single level $\alpha_0$ (e.g.\ $\alpha_0 = 0.01$) and $t^*(\mathbf{u}(\alpha_0))$ is compared against another quantile $z_{\mathrm{joint}}(\alpha')$, the union bound guarantees only $\Prob_{\mathcal{H}_0}(t^*(\mathbf{u}(\alpha_0)) > z_{\mathrm{joint}}(\alpha')) \le \alpha' + \alpha_0$. We therefore distinguish three nested conic feasible sets: the simultaneous-UCB set $\Fdnn(\mathbf{u}(\alpha))$, the universal Bernoulli-capped set $\Fdnn(\frac{1}{4}) := \{\Sigma \in \Kdnn : \Sigma_{ii} \le \frac{1}{4}\;\forall i\}$, and the true cap-free doubly nonnegative cone $\Kdnn$ ($u_i = \infty$, no diagonal cap); for both $\Fdnn(\frac{1}{4})$ and $\Kdnn$, the covariance box $|C_{ij}-\hat{C}_{ij}| \le z_{\mathrm{FWER,2s}}(\alpha')\sigma_{ij}$ applies directly at every level $\alpha'$. In parallel, testing strictly the nonnegative-orthant relaxation $\Sigma_{ij} \ge 0$ uses the one-sided statistics $Z_{\mathrm{orth}} = \max_{(i,j)\in\Pdelta}\max(0, -\hat{C}_{ij}/\sigma_{ij})$ and $Z_{L_2} = \|\max(0, -\hat{C}_{\Pdelta}/\sigma_{\Pdelta})\|_2$, matched one-to-one with one-sided negative-tail bootstrap quantiles.
+(strictly positive whenever the clipped interval $[\hat{p}_i - z_{\mathrm{joint}}(\alpha)\sigma_{p,i},\; \hat{p}_i + z_{\mathrm{joint}}(\alpha)\sigma_{p,i}] \cap [0,1]$ has positive length---which holds for every $\hat{p}_i \in [0,1]$ with $\sigma_{p,i} > 0$ and $z_{\mathrm{joint}}(\alpha) > 0$, and on the coverage event $\mathcal{E}(\alpha)$ for every interior $p_i^{\mathrm{chem}} \in (0,1)$; if the intersection is a singleton $\{0\}$ or $\{1\}$, then $u_i(\alpha) = 0$, and if empty, $\mathcal{B}_{\mathrm{joint}}(\alpha)$ already excludes all valid $p\in[0,1]^L$). Then under $\mathcal{H}_0$, whenever $\Prob((p^{\mathrm{chem}}, C_{\Pdelta}^{\mathrm{chem}}) \in \mathcal{B}_{\mathrm{joint}}(\alpha)) \ge 1 - \alpha$, observing $t^*(\mathbf{u}(\alpha)) > z_{\mathrm{joint}}(\alpha)$ certifies that no $(p, C) \in \mathcal{B}_{\mathrm{joint}}(\alpha)$ admits a representation in $\Fdnn(p)$, with familywise Type-I error $\Prob_{\mathcal{H}_0}(t^*(\mathbf{u}(\alpha)) > z_{\mathrm{joint}}(\alpha)) \le \alpha$. Note that if the caps $\mathbf{u}(\alpha_0)$ are held fixed at a single level $\alpha_0$ (e.g.\ $\alpha_0 = 0.01$) and $t^*(\mathbf{u}(\alpha_0))$ is compared against another quantile $z_{\mathrm{joint}}(\alpha')$, the union bound guarantees only $\Prob_{\mathcal{H}_0}(t^*(\mathbf{u}(\alpha_0)) > z_{\mathrm{joint}}(\alpha')) \le \alpha' + \alpha_0$. We therefore distinguish three nested conic feasible sets: the simultaneous-UCB set $\Fdnn(\mathbf{u}(\alpha))$, the universal Bernoulli-capped set $\Fdnn(\frac{1}{4}) := \{\Sigma \in \Kdnn : \Sigma_{ii} \le \frac{1}{4}\;\forall i\}$, and the true cap-free doubly nonnegative cone $\Kdnn$ ($u_i = \infty$, no diagonal cap); for both $\Fdnn(\frac{1}{4})$ and $\Kdnn$, the covariance box $|C_{ij}-\hat{C}_{ij}| \le z_{\mathrm{FWER,2s}}(\alpha')\sigma_{ij}$ applies directly at every level $\alpha'$. In parallel, testing strictly the nonnegative-orthant relaxation $\Sigma_{ij} \ge 0$ uses the one-sided statistics $Z_{\mathrm{orth}} = \max_{(i,j)\in\Pdelta}\max(0, -\hat{C}_{ij}/\sigma_{ij})$ and $Z_{L_2} = \|\max(0, -\hat{C}_{\Pdelta}/\sigma_{\Pdelta})\|_2$, matched one-to-one with one-sided negative-tail bootstrap quantiles.
 \item \emph{Read-filter and RT-truncation boundary lemma:} Let $A$ be any specified read-filtering event with pre-filter discard probability $\tau := \Prob(A^c \mid \Surv=1) \in [0,1)$---for example, an observed-mismatch cap $A_{\mathrm{obs}} := \{\sum_{i=1}^L Y_i \le M_{\max}\}$ with $\tau_{\mathrm{obs}} := \Prob(A_{\mathrm{obs}}^c \mid \Surv=1)$, or a latent chemical cap $A_{\mathrm{chem}} := \{\sum_{i=1}^L X_i^{\mathrm{chem}} \le M_{\max}\}$ with $\tau_{\mathrm{chem}} := \Prob(A_{\mathrm{chem}}^c \mid \Surv=1)$. Under post-RT masking $Y_i = \max(X_i^{\mathrm{chem}}, E_i)$, pointwise dominance $X_i^{\mathrm{chem}} \le Y_i$ implies $\tau_{\mathrm{chem}} \le \tau_{\mathrm{obs}}$; note that $\tau_{\mathrm{chem}}$ is not directly observable from $Y$, while $\tau_{\mathrm{obs}}$ is directly measurable only from an unfiltered read stream (and in pre-filtered archives must be supplied from upstream rejection logs or an external upper bound). For any $[0,1]$-valued per-site indicators $X_i \in [0,1]$ (in particular $X_i^{\mathrm{chem}}$ under $A_{\mathrm{chem}}$ or $A_{\mathrm{obs}}$, or $Y_i$ under $A_{\mathrm{obs}}$), let $C_{ij}^{\mathrm{filt}} := \Cov(X_i, X_j \mid A, \Surv=1)$ and $p_i^{\mathrm{filt}} := \E[X_i \mid A, \Surv=1]$, and let $\Sigma \in \Fdnn(p)$ satisfy $\Sigma_{ij} = \Cov(X_i, X_j \mid \Surv=1)$ for $i \neq j$. Setting $\tilde{\Sigma} := (1-\tau)^{-1}\Sigma \succeq 0$ ($\tilde{\Sigma}\ge 0$, $\tilde{\Sigma}_{ii} \le p_i^{\mathrm{filt}}(1-p_i^{\mathrm{filt}}) + \tau/(1-\tau)$), every off-diagonal filtering distortion obeys
 \begin{equation}
   \big|C_{ij}^{\mathrm{filt}} - \tilde{\Sigma}_{ij}\big| \;\le\; \frac{\tau(1+\tau)}{1-\tau}
@@ -249,7 +257,7 @@ For Part~1, \eqref{eq:masking} gives $\prod_{i\in S} U_i = (\prod_{i\in S} R_i)(
 \label{thm:1d}
 Suppose an archival single-molecule mutation map (such as public DRACO \texttt{.mm} archives~\cite{morandi2021genome,borovska2026identification} with $m_0 = 2$) retains strictly reads with total mutation count $M_{\mathrm{all}} := \sum_{\ell=1}^{L} X_\ell \ge m_0$ across $L$ monitored sites. Define the leave-two-out count $M_{-ij} := M_{\mathrm{all}} - X_i - X_j = \sum_{\ell \notin \{i,j\}} X_\ell$ and the Leave-Two-Out (L2O) conditional covariance $C_{ij}^{\mathrm{L2O}} := \Cov(X_i, X_j \mid M_{-ij} \ge m_0, \Surv=1)$. Then:
 \begin{enumerate}
-\item \emph{Exact negative bias under fixed-dose left-truncation ($m_0 = 2$, $L \ge 3$):} For any single rigid RNA at fixed dose ($X_\ell \sim \operatorname{Bern}(p_\ell)$ independent, $\lambda := \sum_\ell p_\ell > 0$),
+\item \emph{Exact negative bias under fixed-dose left-truncation ($m_0 = 2$, $L \ge 3$):} For any single rigid RNA at fixed dose ($X_\ell \sim \operatorname{Bern}(p_\ell)$ independent, at least two $p_\ell > 0$, $\lambda := \sum_\ell p_\ell$),
 \[
   \Cov(X_i, X_j \mid M_{\mathrm{all}} \ge 2)
   = \frac{p_i p_j}{\Prob(M_{\mathrm{all}} \ge 2)^2}\,\Big[\Prob(M_{\mathrm{all}} \ge 2) - \Prob(M_{-i} \ge 1)\Prob(M_{-j} \ge 1)\Big].
@@ -278,7 +286,7 @@ whenever $\Prob(M_{-ij}^{\mathrm{obs}} \ge m_0 \mid \Surv=1) > 0$, where $d\tild
 \end{theorem}
 
 \begin{proof}
-For Part~1, $\Prob(X_i=X_j=1 \mid M_{\mathrm{all}} \ge 2) = p_i p_j / \Prob(M_{\mathrm{all}}\ge 2)$ and $\Prob(X_i=1 \mid M_{\mathrm{all}}\ge 2) = p_i\Prob(M_{-i}\ge 1)/\Prob(M_{\mathrm{all}}\ge 2)$. Expanding in terms of $M_{-ij}$ gives $\Prob(M_{-i}\ge 1) = 1 - (1-p_j)q_0$, $\Prob(M_{-j}\ge 1) = 1 - (1-p_i)q_0$, and $\Prob(M_{\mathrm{all}}\ge 2) = 1 - (1-p_i)(1-p_j)(q_0+q_1) - (p_i(1-p_j)+p_j(1-p_i))q_0$. Subtracting $\Prob(M_{-i}\ge 1)\Prob(M_{-j}\ge 1)$ cancels all lower-order terms identically, leaving $(1-p_i)(1-p_j)[q_0(1-q_0)-q_1]$. When $L \ge 3$ and $p_\ell \in (0,1)$, Bernoulli/Weierstrass's inequality gives $1 - q_0 = 1 - \prod_{\ell\notin\{i,j\}}(1-p_\ell) \le \sum_{\ell\notin\{i,j\}} p_\ell < \sum_{\ell\notin\{i,j\}} \frac{p_\ell}{1-p_\ell} = q_1/q_0$, proving strict negativity for every finite $L \ge 3$. Taking $\max_\ell p_\ell \to 0$ at fixed $\lambda > 0$ (so $\sum_{\ell\notin\{i,j\}} p_\ell = \lambda - p_i - p_j \to \lambda$) gives $q_0 \to e^{-\lambda}$, $q_1 \to \lambda e^{-\lambda}$, and $\Prob(M_{\mathrm{all}}\ge 2) \to 1 - (1+\lambda)e^{-\lambda}$, yielding the exact Poisson limit $p_i p_j e^{-\lambda}(1-\lambda-e^{-\lambda})/(1-(1+\lambda)e^{-\lambda})^2$; taking $\lambda \to 0$ with $\max_\ell p_\ell/\lambda \to 0$ then expands $e^{-\lambda}(1-\lambda-e^{-\lambda}) = -\frac{1}{2}\lambda^2 + O(\lambda^3)$ and $(1-(1+\lambda)e^{-\lambda})^2 = \frac{1}{4}\lambda^4 + O(\lambda^5)$, giving $-2p_i p_j/\lambda^2$. Part~2 is immediate because $X_i, X_j \ge 0$. For Part~3(a), by Theorem~\ref{thm:1a}, $(X_i^{\mathrm{chem}}, X_j^{\mathrm{chem}})$ is conditionally independent of $M_{-ij}^{\mathrm{chem}}$ given $(D=d, \Surv=1)$ with monotone non-decreasing $\tilde{r}_\ell(d)$; conditioning on $\{M_{-ij}^{\mathrm{chem}} \ge m_0\}$ (or $\{m_0 \le M_{-ij}^{\mathrm{chem}} \le M_{\max}-2\}$) leaves the conditional law of $(X_i^{\mathrm{chem}}, X_j^{\mathrm{chem}}) \mid (D=d, \Surv=1)$ unchanged while reweighting the 1D dose density to $d\tilde{\nu}_{ij}(d)$, so Chebyshev/FKG monotonicity yields \eqref{eq:l2o}. For Part~3(b), when $E$ has mutually independent coordinates with $e_\ell := \Prob(E_\ell = 1)$ and $E \perp\!\!\!\perp (D, X^{\mathrm{chem}})$: (i) in the pre-RT regime with $\Prob(\Surv=1\mid Y)=\prod_\ell q_\ell^{Y_\ell}$, conditional on $D=d$ the variables $Y_\ell = \max(X_\ell^{\mathrm{chem}}, E_\ell)$ are mutually independent with $r_\ell^{\mathrm{obs}}(d) := 1-(1-e_\ell)e^{-k_\ell d}$ non-decreasing in $d$, and Bayes conditioning on $\prod_\ell q_\ell^{Y_\ell}$ factors identically across sites as in Theorem~\ref{thm:1a} to give conditionally independent $Y_\ell \mid (D=d,\Surv=1) \sim \operatorname{Bern}(\tilde{r}_\ell^{\mathrm{obs}}(d))$ with $\tilde{r}_\ell^{\mathrm{obs}}(d) := q_\ell r_\ell^{\mathrm{obs}}(d)/[1-(1-q_\ell)r_\ell^{\mathrm{obs}}(d)]$ non-decreasing in $d$ and valid tilted dose law $d\tilde{\nu}^{\mathrm{obs}}(d) \propto \prod_\ell [1-(1-q_\ell)r_\ell^{\mathrm{obs}}(d)]\,d\nu(d)$; (ii) in the post-RT regime with $E \perp\!\!\!\perp (D, X^{\mathrm{chem}}, \Surv)$ and $\Prob(\Surv=1\mid X^{\mathrm{chem}})=\prod_\ell q_\ell^{X_\ell^{\mathrm{chem}}}$, Theorem~\ref{thm:1a} gives conditionally independent $X_\ell^{\mathrm{chem}} \mid (D=d,\Surv=1) \sim \operatorname{Bern}(\tilde{r}_\ell(d))$ under $d\tilde{\nu}^{\mathrm{obs}} := d\tilde{\nu}$, and combining with independent $E_\ell$ yields conditionally independent $Y_\ell \mid (D=d,\Surv=1) \sim \operatorname{Bern}(\tilde{r}_\ell^{\mathrm{obs}}(d))$ with $\tilde{r}_\ell^{\mathrm{obs}}(d) := e_\ell + (1-e_\ell)\tilde{r}_\ell(d)$ non-decreasing in $d$. In both regimes, $(Y_i, Y_j)$ is conditionally independent of $M_{-ij}^{\mathrm{obs}}$ given $(D=d,\Surv=1)$, so Chebyshev/FKG monotonicity gives $C_{ij}^{\mathrm{L2O,obs}} \ge 0$. By contrast, at fixed dose with $p_\ell \in (0,1)$ and $0 \le m_0 \le L - 2$, let $E := \{M_{-ij} \ge m_0,\; M_{\mathrm{all}} \le M_{\max}\}$ and $A_k := \Prob(m_0 \le M_{-ij} \le M_{\max}-k)$ ($k\in\{0,1,2\}$). By conditional independence of $X_i, X_j, M_{-ij}$, $\Prob(E)^2 \Cov(X_i, X_j \mid E) = p_i(1-p_i)p_j(1-p_j)(A_2 A_0 - A_1^2)$. At the degenerate boundary $M_{\max} = m_0$, $A_2 = A_1 = 0$ forces $X_i = X_j = 0$ on $E$, so $\Cov(X_i, X_j \mid E) = 0$. Whenever $m_0 + 1 \le M_{\max} < L$, set $t := M_{\max}-1 \in \{m_0, \dots, L-2\}$ and $f(r) := \Prob(M_{-ij} = r)$ (strictly positive on $\{0,\dots,L-2\}$ and strictly log-concave as a Poisson-binomial mass function, with $f(L-1) := 0$). Writing $A_0 = A_1 + f(t+1)$ and $A_2 = A_1 - f(t)$ yields $A_2 A_0 - A_1^2 = A_2 f(t+1) - A_1 f(t) = \sum_{s=m_0}^{t-1}[f(s)f(t+1) - f(s+1)f(t)] - f(m_0)f(t) < 0$ strictly (every summand is strictly negative by strict log-concavity when $t \le L-3$ and equals $-f(s+1)f(t)<0$ when $t=L-2$, while $-f(m_0)f(t)<0$ always), proving $\Cov(X_i, X_j \mid E) < 0$.
+For Part~1, $\Prob(X_i=X_j=1 \mid M_{\mathrm{all}} \ge 2) = p_i p_j / \Prob(M_{\mathrm{all}}\ge 2)$ and $\Prob(X_i=1 \mid M_{\mathrm{all}}\ge 2) = p_i\Prob(M_{-i}\ge 1)/\Prob(M_{\mathrm{all}}\ge 2)$. Expanding in terms of $M_{-ij}$ gives $\Prob(M_{-i}\ge 1) = 1 - (1-p_j)q_0$, $\Prob(M_{-j}\ge 1) = 1 - (1-p_i)q_0$, and $\Prob(M_{\mathrm{all}}\ge 2) = 1 - (1-p_i)(1-p_j)(q_0+q_1) - (p_i(1-p_j)+p_j(1-p_i))q_0$. Subtracting $\Prob(M_{-i}\ge 1)\Prob(M_{-j}\ge 1)$ cancels all lower-order terms identically, leaving $(1-p_i)(1-p_j)[q_0(1-q_0)-q_1]$. When $L \ge 3$ and $p_\ell \in (0,1)$, Bernoulli/Weierstrass's inequality gives $1 - q_0 = 1 - \prod_{\ell\notin\{i,j\}}(1-p_\ell) \le \sum_{\ell\notin\{i,j\}} p_\ell < \sum_{\ell\notin\{i,j\}} \frac{p_\ell}{1-p_\ell} = q_1/q_0$, proving strict negativity for every finite $L \ge 3$. Taking $\max_\ell p_\ell \to 0$ at fixed $\lambda > 0$ (so $\sum_{\ell\notin\{i,j\}} p_\ell = \lambda - p_i - p_j \to \lambda$) gives $q_0 \to e^{-\lambda}$, $q_1 \to \lambda e^{-\lambda}$, and $\Prob(M_{\mathrm{all}}\ge 2) \to 1 - (1+\lambda)e^{-\lambda}$, yielding the exact Poisson limit $p_i p_j e^{-\lambda}(1-\lambda-e^{-\lambda})/(1-(1+\lambda)e^{-\lambda})^2$; for $\lambda \to 0$ with $\max_\ell p_\ell/\lambda \to 0$ we expand directly, with errors uniform in $L$: $q_0(1-q_0)-q_1 = -\frac{1}{2}(s_1^2+s_2) + O(\lambda^3)$ and $\Prob(M_{\mathrm{all}}\ge 2) = \frac{1}{2}\big(\lambda^2 - \sum_\ell p_\ell^2\big) + O(\lambda^3)$, where $s_1 := \sum_{\ell\notin\{i,j\}} p_\ell = \lambda(1+o(1))$ and $s_2 := \sum_{\ell\notin\{i,j\}} p_\ell^2 \le \lambda\max_\ell p_\ell = o(\lambda^2)$, giving $-2p_i p_j/\lambda^2$. Part~2 is immediate because $X_i, X_j \ge 0$. For Part~3(a), by Theorem~\ref{thm:1a}, $(X_i^{\mathrm{chem}}, X_j^{\mathrm{chem}})$ is conditionally independent of $M_{-ij}^{\mathrm{chem}}$ given $(D=d, \Surv=1)$ with monotone non-decreasing $\tilde{r}_\ell(d)$; conditioning on $\{M_{-ij}^{\mathrm{chem}} \ge m_0\}$ (or $\{m_0 \le M_{-ij}^{\mathrm{chem}} \le M_{\max}-2\}$) leaves the conditional law of $(X_i^{\mathrm{chem}}, X_j^{\mathrm{chem}}) \mid (D=d, \Surv=1)$ unchanged while reweighting the 1D dose density to $d\tilde{\nu}_{ij}(d)$, so Chebyshev/FKG monotonicity yields \eqref{eq:l2o}. For Part~3(b), when $E$ has mutually independent coordinates with $e_\ell := \Prob(E_\ell = 1)$ and $E \perp\!\!\!\perp (D, X^{\mathrm{chem}})$: (i) in the pre-RT regime with $\Prob(\Surv=1\mid Y)=\prod_\ell q_\ell^{Y_\ell}$, conditional on $D=d$ the variables $Y_\ell = \max(X_\ell^{\mathrm{chem}}, E_\ell)$ are mutually independent with $r_\ell^{\mathrm{obs}}(d) := 1-(1-e_\ell)e^{-k_\ell d}$ non-decreasing in $d$, and Bayes conditioning on $\prod_\ell q_\ell^{Y_\ell}$ factors identically across sites as in Theorem~\ref{thm:1a} to give conditionally independent $Y_\ell \mid (D=d,\Surv=1) \sim \operatorname{Bern}(\tilde{r}_\ell^{\mathrm{obs}}(d))$ with $\tilde{r}_\ell^{\mathrm{obs}}(d) := q_\ell r_\ell^{\mathrm{obs}}(d)/[1-(1-q_\ell)r_\ell^{\mathrm{obs}}(d)]$ non-decreasing in $d$ and valid tilted dose law $d\tilde{\nu}^{\mathrm{obs}}(d) \propto \prod_\ell [1-(1-q_\ell)r_\ell^{\mathrm{obs}}(d)]\,d\nu(d)$; (ii) in the post-RT regime with $E \perp\!\!\!\perp (D, X^{\mathrm{chem}}, \Surv)$ and $\Prob(\Surv=1\mid X^{\mathrm{chem}})=\prod_\ell q_\ell^{X_\ell^{\mathrm{chem}}}$, Theorem~\ref{thm:1a} gives conditionally independent $X_\ell^{\mathrm{chem}} \mid (D=d,\Surv=1) \sim \operatorname{Bern}(\tilde{r}_\ell(d))$ under $d\tilde{\nu}^{\mathrm{obs}} := d\tilde{\nu}$, and combining with independent $E_\ell$ yields conditionally independent $Y_\ell \mid (D=d,\Surv=1) \sim \operatorname{Bern}(\tilde{r}_\ell^{\mathrm{obs}}(d))$ with $\tilde{r}_\ell^{\mathrm{obs}}(d) := e_\ell + (1-e_\ell)\tilde{r}_\ell(d)$ non-decreasing in $d$. In both regimes, $(Y_i, Y_j)$ is conditionally independent of $M_{-ij}^{\mathrm{obs}}$ given $(D=d,\Surv=1)$, so Chebyshev/FKG monotonicity gives $C_{ij}^{\mathrm{L2O,obs}} \ge 0$. By contrast, at fixed dose with $p_\ell \in (0,1)$ and $0 \le m_0 \le L - 2$, let $E := \{M_{-ij} \ge m_0,\; M_{\mathrm{all}} \le M_{\max}\}$ and $A_k := \Prob(m_0 \le M_{-ij} \le M_{\max}-k)$ ($k\in\{0,1,2\}$). By conditional independence of $X_i, X_j, M_{-ij}$, $\Prob(E)^2 \Cov(X_i, X_j \mid E) = p_i(1-p_i)p_j(1-p_j)(A_2 A_0 - A_1^2)$. At the degenerate boundary $M_{\max} = m_0$, $A_2 = A_1 = 0$ forces $X_i = X_j = 0$ on $E$, so $\Cov(X_i, X_j \mid E) = 0$. Whenever $m_0 + 1 \le M_{\max} < L$, set $t := M_{\max}-1 \in \{m_0, \dots, L-2\}$ and $f(r) := \Prob(M_{-ij} = r)$ (strictly positive on $\{0,\dots,L-2\}$ and strictly log-concave as a Poisson-binomial mass function, with $f(L-1) := 0$). Writing $A_0 = A_1 + f(t+1)$ and $A_2 = A_1 - f(t)$ yields $A_2 A_0 - A_1^2 = A_2 f(t+1) - A_1 f(t) = \sum_{s=m_0}^{t-1}[f(s)f(t+1) - f(s+1)f(t)] - f(m_0)f(t) < 0$ strictly (every summand is strictly negative by strict log-concavity when $t \le L-3$ and equals $-f(s+1)f(t)<0$ when $t=L-2$, while $-f(m_0)f(t)<0$ always), proving $\Cov(X_i, X_j \mid E) < 0$.
 \end{proof}
 
 \begin{remark}[Exact Orthant Diagnostics vs.\ Matrix PSD and Archival Background Scope Under L2O]
@@ -301,8 +309,8 @@ Under $\mathcal{H}_0$ at $q_i = 1$, let $\mathcal{L}_\nu(s) := \int_0^\infty e^{
   \quad\Longrightarrow\quad
   M_{i_1 i_2}^{\mathrm{chem}} \le M_{j_1 j_2}^{\mathrm{chem}}.
 \]
-Moreover, if $M_{j_1 j_2}^{\mathrm{chem}} = M_{j_1}^{\mathrm{chem}} M_{j_2}^{\mathrm{chem}}$ for even one reactive pair ($M_{j_1}^{\mathrm{chem}}, M_{j_2}^{\mathrm{chem}} < 1$), then $\nu$ is a point mass and $C_{i_1 i_2}^{\mathrm{chem}} = 0$ for every pair. Thus localized domain unfolding (positive covariance in Domain~A, zero covariance in static Domain~B) exits the Laplace-frailty survival family $\Kdose$.
-\item \emph{Explicit finite-RT-dropoff and bounded-support grid-discretization envelopes:} For $q_i \in (0,1]$, $1 - \tilde{r}_i(d) = e^{-k_i d}/[1-(1-q_i)(1-e^{-k_i d})]$ satisfies $0 \le \frac{1-\tilde{r}_i(d)}{e^{-k_i d}} - 1 \le \frac{(1-q_i)r_i(d)}{q_i}$. Furthermore, when $\nu$ has bounded support on $[0, d_{\max}]$ approximated on a uniform grid of spacing $\Delta d$, $|\mathcal{L}_\nu(k) - \mathcal{L}_{\nu_{\mathrm{grid}}}(k)| \le \frac{1}{2}k\,\Delta d$ (and symmetrically, approximating a bounded-rate mixture $k \in [k_{\min}, k_{\max}]$ on a uniform grid of spacing $\Delta k$ at nominal dose $d \le d_{\max}$ incurs discretization error at most $\frac{1}{2}d_{\max}\Delta k$).
+Moreover, if $M_{j_1 j_2}^{\mathrm{chem}} = M_{j_1}^{\mathrm{chem}} M_{j_2}^{\mathrm{chem}}$ for even one reactive pair ($M_{j_1}^{\mathrm{chem}}, M_{j_2}^{\mathrm{chem}} < 1$), then $\nu$ is a point mass and $C_{i_1 i_2}^{\mathrm{chem}} = 0$ for every pair. Thus localized domain unfolding (positive covariance in Domain~A, zero covariance of a reactive pair in static Domain~B) exits the Laplace-frailty survival family $\Kdose$ of all set functions $S \mapsto \mathcal{L}_\nu\big(\sum_{i\in S} k_i\big)$.
+\item \emph{Explicit finite-RT-dropoff and bounded-support grid-discretization envelopes:} For $q_i \in (0,1]$, $1 - \tilde{r}_i(d) = e^{-k_i d}/[1-(1-q_i)(1-e^{-k_i d})]$ satisfies $0 \le \frac{1-\tilde{r}_i(d)}{e^{-k_i d}} - 1 \le \frac{(1-q_i)r_i(d)}{q_i}$. Furthermore, when $\nu$ has bounded support on $[0, d_{\max}]$ approximated on a uniform grid of spacing $\Delta d$ that starts at $0$ and whose last node is at least $d_{\max} - \Delta d/2$, $|\mathcal{L}_\nu(k) - \mathcal{L}_{\nu_{\mathrm{grid}}}(k)| \le \frac{1}{2}k\,\Delta d$ (and symmetrically, approximating a bounded-rate mixture $k \in [k_{\min}, k_{\max}]$ on a uniform grid of spacing $\Delta k$ that starts at $k_{\min}$ and whose last node is at least $k_{\max} - \Delta k/2$, at nominal dose $d \le d_{\max}$ incurs discretization error at most $\frac{1}{2}d_{\max}\Delta k$).
 \end{enumerate}
 \end{theorem}
 
@@ -321,7 +329,7 @@ Consider a homogeneous-dose two-state RNA switch with RT-surviving state fractio
   \mathbf{p}'^{(1)} := \bar{\mathbf{p}} + (1-w')\boldsymbol{\Delta}', \qquad
   \mathbf{p}'^{(2)} := \bar{\mathbf{p}} - w'\boldsymbol{\Delta}',
 \]
-for every $w' \in [w_{\min}, w_{\max}] \ni w$ preserving $\mathbf{p}'^{(1)}, \mathbf{p}'^{(2)} \in [0,1]^L$ (including the label-swap $w' = 1-w$, $\boldsymbol{\Delta}' = -\boldsymbol{\Delta}$). Thus pairwise co-mutation matrices alone can never identify $w$ or the survivor log-odds $\ln(w/(1-w))$ (or equilibrium $\Delta G$) without external reactivity calibration.
+for every $w'$ that keeps $\mathbf{p}'^{(1)}, \mathbf{p}'^{(2)}$ in $[0,1]^L$. If $\boldsymbol{\Delta} \neq \mathbf{0}$, these $w'$ form a closed interval $[w_{\min}, w_{\max}]$ with $w$ in its interior for the sign $+$, and the reflected interval $[1-w_{\max}, 1-w_{\min}]$ for the sign $-$, which contains the label swap $w' = 1-w$, $\boldsymbol{\Delta}' = -\boldsymbol{\Delta}$. If $\boldsymbol{\Delta} = \mathbf{0}$, every $w' \in (0,1)$ is allowed. Thus pairwise co-mutation matrices alone can never identify $w$ or the survivor log-odds $\ln(w/(1-w))$ (or equilibrium $\Delta G$) without external reactivity calibration.
 \end{theorem}
 
 \begin{proof}
@@ -364,7 +372,7 @@ Under the conditional product-Bernoulli assumption of Theorem~\ref{thm:3b} (with
   \kappa_{\mathrm{dose}} := \frac{\big(\E[D^3]\big)^2}{\big(\E[D^2]\big)^3} \;\ge\; 1,
   \label{eq:cor3c}
 \end{equation}
-with equality iff $D$ is constant almost surely. Hence, in this linear-dose mean-orthogonal regime, $2\operatorname{arsinh}(\sqrt{\Gamma_{\mathrm{orth}}}/2)$ upper-bounds the survivor log-odds $|\Lambda_{\mathrm{surv}}|$ (and multiplying by $RT$ upper-bounds $|\Delta G_{\mathrm{surv}}|$) under unknown dose heterogeneity, while normalized dose moments $(\E[D^2]/\bar{d}^2,\, \E[D^3]/\bar{d}^3)$ on non-switching bases self-calibrate $\kappa_{\mathrm{dose}}$ directly. Outside this regime---specifically under nonlinear exponential saturation ($r_{Z,i}(D) = 1 - e^{-k_{Z,i}D}$) with signed weights, or when block weights are not mean-orthogonal---saturation and dose-leakage residuals have no universal sign, so \eqref{eq:w_dg} serves as a homogeneous-dose two-state survivor-fraction estimate rather than a universal bound.
+with equality iff $D$ is constant almost surely. Hence, in this linear-dose mean-orthogonal regime, $2\operatorname{arsinh}(\sqrt{\Gamma_{\mathrm{orth}}}/2)$ upper-bounds the survivor log-odds $|\Lambda_{\mathrm{surv}}|$ (and multiplying by $RT$ upper-bounds $|\Delta G_{\mathrm{surv}}|$) under unknown dose heterogeneity, while normalized dose moments $(\E[D^2]/\bar{d}^2,\, \E[D^3]/\bar{d}^3)$, read off the pair and triple moments of three non-switching reactive bases, self-calibrate $\kappa_{\mathrm{dose}}$ directly. Outside this regime---specifically under nonlinear exponential saturation ($r_{Z,i}(D) = 1 - e^{-k_{Z,i}D}$) with signed weights, or when block weights are not mean-orthogonal---saturation and dose-leakage residuals have no universal sign, so \eqref{eq:w_dg} serves as a homogeneous-dose two-state survivor-fraction estimate rather than a universal bound.
 \end{corollary}
 
 \begin{proof}
@@ -384,7 +392,7 @@ Hence a statistically significant negative product ($Q_{AB}Q_{AC}Q_{BC} < 0$ wit
 
 \begin{theorem}[Analytical Homogeneous-Survival Surrogate for Optimal Modification Rate and Two-Regime Multi-Reagent SNR Scaling]
 \label{thm:4}
-Consider a homogeneous-dose conditional-product two-state RNA switch of length $L$ with non-zero asymmetry ($w_{\mathrm{surv}} \in (0,1)\setminus\{\frac{1}{2}\}$), active switching block sizes $(m_A, m_B, m_C)$ across three $\delta$-separated blocks, site-specific contrast signs $s_i := \operatorname{sign}(\Delta_i) \in \{\pm 1\}$, state-specific pre-RT modification rates $r_i^{(1)} = (1+s_i(1-w_{\mathrm{surv}})\delta_{\mathrm{rel}})\mu$ and $r_i^{(2)} = (1-s_i w_{\mathrm{surv}}\delta_{\mathrm{rel}})\mu$ (average rate $\mu$ across $L_{\mathrm{act}} \le L$ reactive nucleotides, relative contrast $|\Delta_i| = \delta_{\mathrm{rel}}\mu > 0$ with $0 < \delta_{\mathrm{rel}} < \min(1/w_{\mathrm{surv}}, 1/(1-w_{\mathrm{surv}}))$, search upper bound $\mu_{\max} > 0$ chosen so that $r_i^{(1)}, r_i^{(2)} \in [0,1]$ for all $\mu \in (0,\mu_{\max}]$, and noting $w_{\mathrm{surv}} = w_{\mathrm{pre}}(1+O(\mu))$ in the sparse regime), contrast-aligned weights $w_i = s_i \in \{\pm 1\}$, centered block statistics $u_X := \sum_{i\in X} w_i(X_i^{\mathrm{chem}} - \bar{p}_i^{\mathrm{chem}})$ ($X\in\{A,B,C\}$), uniform per-adduct RT survival $q \in (0,1)$, and raw read budget $N_0$. In the sparse regime ($\mu \ll 1$), RT thinning scales surviving site rates by $\tilde{r}_i^{(s)} = q r_i^{(s)}(1+O(\mu))$ and the leading survivor shot-noise variance averages the product of the state-specific block rates:
+Consider a homogeneous-dose conditional-product two-state RNA switch of length $L$ with non-zero asymmetry ($w_{\mathrm{surv}} \in (0,1)\setminus\{\frac{1}{2}\}$), active switching block sizes $m_A, m_B, m_C \ge 1$ across three $\delta$-separated blocks, site-specific contrast signs $s_i := \operatorname{sign}(\Delta_i) \in \{\pm 1\}$, state-specific pre-RT modification rates $r_i^{(1)} = (1+s_i(1-w_{\mathrm{surv}})\delta_{\mathrm{rel}})\mu$ and $r_i^{(2)} = (1-s_i w_{\mathrm{surv}}\delta_{\mathrm{rel}})\mu$ (average rate $\mu$ across $L_{\mathrm{act}} \le L$ reactive nucleotides, relative contrast $|\Delta_i| = \delta_{\mathrm{rel}}\mu > 0$ with $0 < \delta_{\mathrm{rel}} < \min(1/w_{\mathrm{surv}}, 1/(1-w_{\mathrm{surv}}))$, search upper bound $\mu_{\max} > 0$ chosen so that $r_i^{(1)}, r_i^{(2)} \in [0,1]$ for all $\mu \in (0,\mu_{\max}]$, and noting $w_{\mathrm{surv}} = w_{\mathrm{pre}}(1+O(\mu))$ in the sparse regime), contrast-aligned weights $w_i = s_i \in \{\pm 1\}$, centered block statistics $u_X := \sum_{i\in X} w_i(X_i^{\mathrm{chem}} - \bar{p}_i^{\mathrm{chem}})$ ($X\in\{A,B,C\}$), uniform per-adduct RT survival $q \in (0,1)$, and raw read budget $N_0$. In the sparse regime ($\mu \ll 1$), RT thinning scales surviving site rates by $\tilde{r}_i^{(s)} = q r_i^{(s)}(1+O(\mu))$ and the leading survivor shot-noise variance averages the product of the state-specific block rates:
 \[
   \Var(u_A u_B u_C \mid \Surv = 1)
   = m_A m_B m_C\, c_3(w_{\mathrm{surv}}, \delta_{\mathrm{rel}}, \mathbf{s})\, q^3 \mu^3 \big(1 + O(\mu)\big),
@@ -407,7 +415,7 @@ Because the one-sided constraint $B_{\mathrm{Ch}}(\mu) \le \tau_{\max}$ enforces
   \mu^* = \min\!\left(\frac{3}{(1-q) L_{\mathrm{act}}},\;\; \mu_{\mathrm{trunc}}(L_{\mathrm{act}}, \eta L, \tau_{\max}),\;\; \mu_{\max}\right),
   \label{eq:mu_star}
 \end{equation}
-where $\mu_{\mathrm{trunc}}$ is the unique root of $L_{\mathrm{act}}\,D_{\mathrm{KL}}(\frac{\eta L}{L_{\mathrm{act}}} \,\|\, \mu) = \ln(1/\tau_{\max})$ in $(0, \frac{\eta L}{L_{\mathrm{act}}})$ when $0 < \eta L \le L_{\mathrm{act}}$ (reducing explicitly at the inclusive boundary $\eta L = L_{\mathrm{act}}$, where $B_{\mathrm{Ch}}(\mu) = \mu^{L_{\mathrm{act}}}$, to the finite root $\mu_{\mathrm{trunc}} = \tau_{\max}^{1/L_{\mathrm{act}}} \in (0,1)$), and $\mu_{\mathrm{trunc}} := \infty$ strictly when $\eta L > L_{\mathrm{act}}$ (where $\{M \ge \eta L\}$ is impossible and the inclusive cap is inactive). Upgrading from conventional A/C-only DMS analysis to a four-base probing panel (e.g.\ dual DMS + 2A3/SHAPE, or four-base DMS-MaP~\cite{mitchell2023mutation}, expanding active switching sites by $\beta \approx 2$ at equal per-adduct survival $q$) yields two distinct physical regimes under this surrogate: (a) at a \emph{fixed per-reactive-base rate} $\mu$ below the hit-budget ceiling, SNR scales by $\sqrt{c_3^{\mathrm{A/C}}/c_3^{\mathrm{4b}}}\,\beta^{3/2}$ (reducing required read depth by $(c_3^{\mathrm{4b}}/c_3^{\mathrm{A/C}})\,\beta^{-3}$, discounted only by $e^{-\frac{1}{2}(1-q)\Delta L_{\mathrm{act}}\mu}$; when within-block contrast sign composition is preserved so $c_3^{\mathrm{4b}} = c_3^{\mathrm{A/C}}$, this simplifies to $\beta^{3/2} \approx 2.83\times$ SNR and $\beta^3 \approx 8\times$ depth reduction); (b) at a \emph{saturated total-hit budget} $L_{\mathrm{act}}\mu = \Lambda_{\max}$, uniform scaling cancels and four-base probing yields the block-balancing ratio $\sqrt{c_3^{\mathrm{A/C}}/c_3^{\mathrm{4b}}}\,(m_A^{\mathrm{4b}}m_B^{\mathrm{4b}}m_C^{\mathrm{4b}} / m_A^{\mathrm{A/C}}m_B^{\mathrm{A/C}}m_C^{\mathrm{A/C}})^{1/2}(L_{\mathrm{act}}^{\mathrm{A/C}}/L_{\mathrm{act}}^{\mathrm{4b}})^{3/2}$ by rescuing G/U-rich blind blocks (reducing to the pure AM--GM factor when $c_3^{\mathrm{4b}} = c_3^{\mathrm{A/C}}$).
+where $\mu_{\mathrm{trunc}}$ is the unique root of $L_{\mathrm{act}}\,D_{\mathrm{KL}}(\frac{\eta L}{L_{\mathrm{act}}} \,\|\, \mu) = \ln(1/\tau_{\max})$ in $(0, \frac{\eta L}{L_{\mathrm{act}}})$ when $0 < \eta L \le L_{\mathrm{act}}$ (reducing explicitly at the inclusive boundary $\eta L = L_{\mathrm{act}}$, where $B_{\mathrm{Ch}}(\mu) = \mu^{L_{\mathrm{act}}}$, to the finite root $\mu_{\mathrm{trunc}} = \tau_{\max}^{1/L_{\mathrm{act}}} \in (0,1)$), and $\mu_{\mathrm{trunc}} := \infty$ strictly when $\eta L > L_{\mathrm{act}}$ (where $\{M \ge \eta L\}$ is impossible and the inclusive cap is inactive). Upgrading from conventional A/C-only DMS analysis to a four-base probing panel (e.g.\ dual DMS + 2A3/SHAPE, or four-base DMS-MaP~\cite{mitchell2023mutation}, expanding active switching sites by $\beta \approx 2$ at equal per-adduct survival $q$) yields two distinct physical regimes under this surrogate: (a) at a \emph{fixed per-reactive-base rate} $\mu$ below the hit-budget ceiling, if each block grows by the factor $\beta$, SNR scales by $\sqrt{c_3^{\mathrm{A/C}}/c_3^{\mathrm{4b}}}\,\beta^{3/2}\,e^{-\frac{1}{2}(1-q)\Delta L_{\mathrm{act}}\mu}$, and the required read depth by $(c_3^{\mathrm{4b}}/c_3^{\mathrm{A/C}})\,\beta^{-3}\,e^{+(1-q)\Delta L_{\mathrm{act}}\mu}$ (when within-block contrast sign composition is preserved so $c_3^{\mathrm{4b}} = c_3^{\mathrm{A/C}}$, this simplifies, up to these exponentials, to $\beta^{3/2} \approx 2.83\times$ SNR and $\beta^3 \approx 8\times$ depth reduction); (b) at a \emph{saturated total-hit budget} $L_{\mathrm{act}}\mu = \Lambda_{\max}$, uniform scaling cancels and four-base probing yields the block-balancing ratio $\sqrt{c_3^{\mathrm{A/C}}/c_3^{\mathrm{4b}}}\,(m_A^{\mathrm{4b}}m_B^{\mathrm{4b}}m_C^{\mathrm{4b}} / m_A^{\mathrm{A/C}}m_B^{\mathrm{A/C}}m_C^{\mathrm{A/C}})^{1/2}(L_{\mathrm{act}}^{\mathrm{A/C}}/L_{\mathrm{act}}^{\mathrm{4b}})^{3/2}$ by rescuing G/U-rich blind blocks (reducing to the pure AM--GM factor when $c_3^{\mathrm{4b}} = c_3^{\mathrm{A/C}}$).
 \end{theorem}
 
 \begin{proof}
@@ -650,9 +658,272 @@ For any RNA conformational switch whose mutually exclusive base-pairing spans at
 All datasets analyzed here are public and are cited in the text. The analysis code, execution logs, result files and raw-data checksums that reproduce the tables and figures are deposited with this paper on Zenodo as a replay archive.
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
-\bibliographystyle{unsrtnat}
-\bibliography{references}
+\begin{thebibliography}{30}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Olson et~al.(2022)Olson, Turner, Arney, Saleem, Weidmann, Margolis,
+  Weeks, and Mustoe]{olson2022discovery}
+Scott~W. Olson, Anne-Marie~W. Turner, Jackson~W. Arney, Imaan Saleem, Chase~A.
+  Weidmann, David~M. Margolis, Kevin~M. Weeks, and Anthony~M. Mustoe.
+\newblock Discovery of a large-scale, cell-state-responsive allosteric switch
+  in the {7SK} {RNA} using {DANCE-MaP}.
+\newblock \emph{Molecular Cell}, 82\penalty0 (9):\penalty0 1708--1723.e10,
+  2022.
+\newblock \doi{10.1016/j.molcel.2022.02.009}.
+
+\bibitem[Tomezsko et~al.(2020)Tomezsko, Corbin, Gupta, Swaminathan, Glasgow,
+  Persad, Edwards, McIntosh, Papenfuss, Emery, Swanstrom, Zang, Lan, Bieniasz,
+  Kuritzkes, Tsibris, and Rouskin]{tomezsko2020determination}
+Phillip~J. Tomezsko, Vincent D.~A. Corbin, Paromita Gupta, Harish Swaminathan,
+  Margaux Glasgow, Sitara Persad, Matthew~D. Edwards, Lauren McIntosh,
+  Anthony~T. Papenfuss, Aidan Emery, Ronald Swanstrom, Tianyi Zang, Tammy C.~T.
+  Lan, Paul Bieniasz, Daniel~R. Kuritzkes, Athe Tsibris, and Silvi Rouskin.
+\newblock Determination of {RNA} structural diversity and its role in {HIV-1}
+  {RNA} splicing.
+\newblock \emph{Nature}, 582:\penalty0 438--442, 2020.
+\newblock \doi{10.1038/s41586-020-2253-5}.
+
+\bibitem[Borovsk{\'a} et~al.(2026)Borovsk{\'a}, Zhang, D{\"u}lk, Morandi,
+  Cardoso, Bourkia, van~den Homberg, Wolfinger, Velema, and
+  Incarnato]{borovska2026identification}
+Ivana Borovsk{\'a}, Chen Zhang, Sarah-Jane D{\"u}lk, Edoardo Morandi, Maria
+  F.~S. Cardoso, Badr~M. Bourkia, Daan A.~L. van~den Homberg, Michael~T.
+  Wolfinger, Willem~A. Velema, and Danny Incarnato.
+\newblock Identification of conserved {RNA} regulatory switches in living cells
+  using {RNA} secondary structure ensemble mapping and covariation analysis.
+\newblock \emph{Nature Biotechnology}, 44:\penalty0 989--1001, 2026.
+\newblock \doi{10.1038/s41587-025-02739-0}.
+
+\bibitem[Siegfried et~al.(2014)Siegfried, Busan, Rice, Nelson, and
+  Weeks]{siegfried2014rna}
+Nathan~A. Siegfried, Steven Busan, Greggory~M. Rice, Julie A.~E. Nelson, and
+  Kevin~M. Weeks.
+\newblock {RNA} motif discovery by {SHAPE} and mutational profiling
+  ({SHAPE-MaP}).
+\newblock \emph{Nature Methods}, 11:\penalty0 959--965, 2014.
+\newblock \doi{10.1038/nmeth.3029}.
+
+\bibitem[Homan et~al.(2014)Homan, Favorov, Lavender, Kursun, Ge, Busan,
+  Dokholyan, and Weeks]{homan2014single}
+Patrick~J. Homan, Oleg~V. Favorov, Christopher~A. Lavender, Olcay Kursun, Xin
+  Ge, Steven Busan, Nikolay~V. Dokholyan, and Kevin~M. Weeks.
+\newblock Single-molecule correlated chemical probing of {RNA}.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 111\penalty0
+  (38):\penalty0 13858--13863, 2014.
+\newblock \doi{10.1073/pnas.1407306111}.
+
+\bibitem[Zubradt et~al.(2017)Zubradt, Gupta, Persad, Lambowitz, Weissman, and
+  Rouskin]{zubradt2017dms}
+Meghan Zubradt, Paromita Gupta, Sitara Persad, Alan~M. Lambowitz, Jonathan~S.
+  Weissman, and Silvi Rouskin.
+\newblock {DMS-MaPseq} for genome-wide or targeted {RNA} structure probing in
+  vivo.
+\newblock \emph{Nature Methods}, 14:\penalty0 75--82, 2017.
+\newblock \doi{10.1038/nmeth.4057}.
+
+\bibitem[Marinus et~al.(2021)Marinus, Fessler, Ogle, and
+  Incarnato]{marinus2021novel}
+Tycho Marinus, Adam~B. Fessler, Craig~A. Ogle, and Danny Incarnato.
+\newblock A novel {SHAPE} reagent enables the analysis of {RNA} structure in
+  living cells with unprecedented accuracy.
+\newblock \emph{Nucleic Acids Research}, 49\penalty0 (6):\penalty0 e34, 2021.
+\newblock \doi{10.1093/nar/gkaa1255}.
+
+\bibitem[Morandi et~al.(2021)Morandi, Manfredonia, Simon, Anselmi, van Hemert,
+  Oliviero, and Incarnato]{morandi2021genome}
+Edoardo Morandi, Ilaria Manfredonia, Lisa~M. Simon, Francesca Anselmi,
+  Martijn~J. van Hemert, Salvatore Oliviero, and Danny Incarnato.
+\newblock Genome-scale deconvolution of {RNA} structure ensembles.
+\newblock \emph{Nature Methods}, 18:\penalty0 249--252, 2021.
+\newblock \doi{10.1038/s41592-021-01075-w}.
+
+\bibitem[Lan et~al.(2022)Lan, Allan, Malsick, Woo, Zhu, Zhang, Khandwala, Nyeo,
+  Sun, Guo, Bathe, Griffiths, and Rouskin]{lan2022secondary}
+Tammy C.~T. Lan, Matthew~F. Allan, Lauren~E. Malsick, Jia~Z. Woo, Chi Zhu,
+  Fengyi Zhang, Stuti Khandwala, Sherry S.~Y. Nyeo, Yu~Sun, Junjie~U. Guo, Mark
+  Bathe, Anthony Griffiths, and Silvi Rouskin.
+\newblock Secondary structural ensembles of the {SARS-CoV-2} {RNA} genome in
+  infected cells.
+\newblock \emph{Nature Communications}, 13:\penalty0 1128, 2022.
+\newblock \doi{10.1038/s41467-022-28603-2}.
+
+\bibitem[Tan et~al.(2024)Tan, Irving, Koehn, Jin, Qiu, and
+  Weeks]{tan2024fingerprinting}
+Andrew~C. Tan, Patrick~S. Irving, Jordan~T. Koehn, S.~Jin, D.~Y. Qiu, and
+  Kevin~M. Weeks.
+\newblock Fingerprinting tertiary structure in complex {RNAs} using
+  single-molecule correlated chemical probing.
+\newblock \emph{Biochemistry}, 63:\penalty0 2648--2657, 2024.
+\newblock \doi{10.1021/acs.biochem.4c00343}.
+
+\bibitem[Hall et~al.(2025)Hall, O'Steen, Gold, Keane, and
+  Weidmann]{hall2025template}
+Ian Hall, Miranda O'Steen, Samantha Gold, Sarah~C. Keane, and Chase~A.
+  Weidmann.
+\newblock Template switching enables chemical probing of native {RNA}
+  structures.
+\newblock \emph{RNA}, 31:\penalty0 113--125, 2025.
+\newblock \doi{10.1261/rna.079926.123}.
+
+\bibitem[Arnold et~al.(2025)Arnold, Cohn, Bose, Klingler, Wolfe, and
+  Jones]{arnold2025investigating}
+Ethan~B. Arnold, Daniel Cohn, Emma Bose, David Klingler, Gregory Wolfe, and
+  Alisha~N. Jones.
+\newblock Investigating the interplay between {RNA} structural dynamics and
+  {RNA} chemical probing experiments.
+\newblock \emph{Nucleic Acids Research}, 53\penalty0 (7), 2025.
+\newblock \doi{10.1093/nar/gkaf290}.
+
+\bibitem[Busan and Weeks(2018)]{busan2018accurate}
+Steven Busan and Kevin~M. Weeks.
+\newblock Accurate detection of chemical modifications in {RNA} by mutational
+  profiling ({MaP}) with {ShapeMapper 2}.
+\newblock \emph{RNA}, 24:\penalty0 143--148, 2018.
+\newblock \doi{10.1261/rna.061945.117}.
+
+\bibitem[Incarnato et~al.(2018)Incarnato, Morandi, Simon, and
+  Oliviero]{incarnato2018rna}
+Danny Incarnato, Edoardo Morandi, Lisa~M. Simon, and Salvatore Oliviero.
+\newblock {RNA Framework}: an all-in-one toolkit for the analysis of {RNA}
+  structures and post-transcriptional modifications.
+\newblock \emph{Nucleic Acids Research}, 46\penalty0 (16):\penalty0 e97, 2018.
+\newblock \doi{10.1093/nar/gky486}.
+
+\bibitem[Zwiernik and Smith(2012)]{zwiernik2012tree}
+Piotr Zwiernik and Jim~Q. Smith.
+\newblock Tree cumulants and the geometry of binary tree models.
+\newblock \emph{Bernoulli}, 18\penalty0 (1):\penalty0 290--321, 2012.
+\newblock \doi{10.3150/10-BEJ338}.
+
+\bibitem[Serganov et~al.(2004)Serganov, Yuan, Pikovskaya, Polonskaia, Malinina,
+  Phan, Hobartner, Micura, Breaker, and Patel]{serganov2004structural}
+Alexander Serganov, Yu-Ren Yuan, Olga Pikovskaya, Anna Polonskaia, Lucy
+  Malinina, Anh~Tu{\^a}n Phan, Claudia Hobartner, Ronald Micura, Ronald~R.
+  Breaker, and Dinshaw~J. Patel.
+\newblock Structural basis for discriminative regulation of gene expression by
+  adenine- and guanine-sensing {mRNAs}.
+\newblock \emph{Chemistry \& Biology}, 11:\penalty0 1729--1741, 2004.
+\newblock \doi{10.1016/j.chembiol.2004.11.018}.
+
+\bibitem[Zhang and Ferr{\'e}-D'Amar{\'e}(2014)]{zhang2014dramatic}
+Jinwei Zhang and Adrian~R. Ferr{\'e}-D'Amar{\'e}.
+\newblock Dramatic improvement of crystals of large {RNAs} by cation
+  replacement and dehydration.
+\newblock \emph{Structure}, 22:\penalty0 1363--1371, 2014.
+\newblock \doi{10.1016/j.str.2014.07.011}.
+
+\bibitem[Stagno et~al.(2017)Stagno, Liu, Bhandari, Conrad, Panja, Swain, Fan,
+  Nelson, Li, Wendel, White, Coe, Wiedorn, Knoska, Oberthuer, Tuckey, Yu, Dyba,
+  Tarasov, Weierstall, Grant, Schwieters, Zhang, Ferr{\'e}-D'Amar{\'e}, Fromme,
+  Draper, Liang, Hunter, Boutet, Tan, Zuo, Ji, Barty, Zatsepin, Chapman,
+  Spence, Woodson, and Wang]{stagno2017structures}
+Jason~R. Stagno, Yu~Liu, Yuba~R. Bhandari, Chelsie~E. Conrad, S.~Panja,
+  M.~Swain, L.~Fan, G.~Nelson, C.~Li, D.~R. Wendel, T.~A. White, J.~D. Coe,
+  M.~O. Wiedorn, J.~Knoska, D.~Oberthuer, R.~A. Tuckey, P.~Yu, M.~Dyba, S.~G.
+  Tarasov, U.~Weierstall, T.~D. Grant, C.~D. Schwieters, J.~Zhang, A.~R.
+  Ferr{\'e}-D'Amar{\'e}, P.~Fromme, D.~E. Draper, M.~Liang, M.~S. Hunter,
+  S.~Boutet, K.~Tan, X.~Zuo, X.~Ji, A.~Barty, N.~A. Zatsepin, H.~N. Chapman,
+  J.~C.~H. Spence, S.~A. Woodson, and Y.-X. Wang.
+\newblock Structures of riboswitch {RNA} reaction states by mix-and-inject
+  {XFEL} serial crystallography.
+\newblock \emph{Nature}, 541:\penalty0 242--246, 2017.
+\newblock \doi{10.1038/nature20599}.
+
+\bibitem[Jayaraman et~al.(2014)Jayaraman, Crosby, Homer, Ribeiro, Mavor, and
+  Frankel]{jayaraman2014rna}
+Bhargavi Jayaraman, David~C. Crosby, Christina Homer, Ines Ribeiro, David
+  Mavor, and Alan~D. Frankel.
+\newblock {RNA}-directed remodeling of the {HIV-1} protein {Rev} orchestrates
+  assembly of the {Rev--Rev} response element complex.
+\newblock \emph{eLife}, 3:\penalty0 e04120, 2014.
+\newblock \doi{10.7554/eLife.04120}.
+
+\bibitem[Jones and Ferr{\'e}-D'Amar{\'e}(2022)]{jones2022crystal}
+Christopher~P. Jones and Adrian~R. Ferr{\'e}-D'Amar{\'e}.
+\newblock Crystal structure of the severe acute respiratory syndrome
+  coronavirus 2 ({SARS-CoV-2}) frameshifting pseudoknot.
+\newblock \emph{RNA}, 28:\penalty0 239--249, 2022.
+\newblock \doi{10.1261/rna.078825.121}.
+
+\bibitem[Berman and Shaked-Monderer(2003)]{berman2003completely}
+Abraham Berman and Naomi Shaked-Monderer.
+\newblock \emph{Completely Positive Matrices}.
+\newblock World Scientific, 2003.
+\newblock \doi{10.1142/5273}.
+
+\bibitem[Esary et~al.(1967)Esary, Proschan, and Walkup]{esary1967association}
+James~D. Esary, Frank Proschan, and David~W. Walkup.
+\newblock Association of random variables, with applications.
+\newblock \emph{The Annals of Mathematical Statistics}, 38\penalty0
+  (5):\penalty0 1466--1474, 1967.
+\newblock \doi{10.1214/aoms/1177698701}.
+
+\bibitem[Fortuin et~al.(1971)Fortuin, Kasteleyn, and
+  Ginibre]{fortuin1971correlation}
+C.~M. Fortuin, P.~W. Kasteleyn, and J.~Ginibre.
+\newblock Correlation inequalities on some partially ordered sets.
+\newblock \emph{Communications in Mathematical Physics}, 22:\penalty0 89--103,
+  1971.
+\newblock \doi{10.1007/BF01651330}.
+
+\bibitem[Boyd and Vandenberghe(2004)]{boyd2004convex}
+Stephen Boyd and Lieven Vandenberghe.
+\newblock \emph{Convex Optimization}.
+\newblock Cambridge University Press, 2004.
+
+\bibitem[Marshall and Olkin(1988)]{marshall1988families}
+Albert~W. Marshall and Ingram Olkin.
+\newblock Families of multivariate distributions.
+\newblock \emph{Journal of the American Statistical Association}, 83\penalty0
+  (403):\penalty0 834--841, 1988.
+\newblock \doi{10.1080/01621459.1988.10478671}.
+
+\bibitem[McNeil and Ne{\v{s}}lehov{\'a}(2009)]{mcneil2009multivariate}
+Alexander~J. McNeil and Johanna Ne{\v{s}}lehov{\'a}.
+\newblock Multivariate {Archimedean} copulas, $d$-monotone functions and
+  $\ell_1$-norm symmetric distributions.
+\newblock \emph{The Annals of Statistics}, 37\penalty0 (5B):\penalty0
+  3059--3097, 2009.
+\newblock \doi{10.1214/07-AOS556}.
+
+\bibitem[Allman et~al.(2009)Allman, Matias, and
+  Rhodes]{allman2009identifiability}
+Elizabeth~S. Allman, Catherine Matias, and John~A. Rhodes.
+\newblock Identifiability of parameters in latent structure models with many
+  observed variables.
+\newblock \emph{The Annals of Statistics}, 37\penalty0 (6A):\penalty0
+  3099--3132, 2009.
+\newblock \doi{10.1214/09-AOS689}.
+
+\bibitem[Anandkumar et~al.(2014)Anandkumar, Ge, Hsu, Kakade, and
+  Telgarsky]{anandkumar2014tensor}
+Animashree Anandkumar, Rong Ge, Daniel Hsu, Sham~M. Kakade, and Matus
+  Telgarsky.
+\newblock Tensor decompositions for learning latent variable models.
+\newblock \emph{Journal of Machine Learning Research}, 15:\penalty0 2773--2832,
+  2014.
+
+\bibitem[Mitchell et~al.(2023)Mitchell, Cotter, Saleem, and
+  Mustoe]{mitchell2023mutation}
+David Mitchell, Jackson Cotter, Imaan Saleem, and Anthony~M. Mustoe.
+\newblock Mutation signature filtering enables high-fidelity {RNA} structure
+  probing at all four nucleobases with {DMS}.
+\newblock \emph{Nucleic Acids Research}, 51\penalty0 (16):\penalty0 8744--8757,
+  2023.
+\newblock \doi{10.1093/nar/gkad522}.
+
+\bibitem[Romano and Wolf(2005)]{romano2005stepwise}
+Joseph~P. Romano and Michael Wolf.
+\newblock Stepwise multiple testing as formalized data snooping.
+\newblock \emph{Econometrica}, 73\penalty0 (4):\penalty0 1237--1282, 2005.
+\newblock \doi{10.1111/j.1468-0262.2005.00615.x}.
+
+\end{thebibliography}
 
 \end{document}

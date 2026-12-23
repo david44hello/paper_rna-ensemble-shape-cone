@@ -79,4 +79,17 @@ theorem cor3_11_bridge_sign_proved (w : ℝ) (p1 p2 : Fin L → ℝ) (hw : 0 < w
   intro i j hij
   rw [state_cov w p1 p2 i j hij, Moments.cov_factor]
 
+theorem thm3_8_cumulants_proved (w : ℝ) (p1 p2 : Fin L → ℝ) :
+    (∀ i j, i ≠ j → condCov (twoState w p1 p2) Finset.univ i j = w * (1 - w) * (p1 i - p2 i) * (p1 j - p2 j)) ∧
+      ∀ i j k, i ≠ j → i ≠ k → j ≠ k → condCum3 (twoState w p1 p2) Finset.univ i j k =
+        w * (1 - w) * (1 - 2 * w) * (p1 i - p2 i) * (p1 j - p2 j) * (p1 k - p2 k) := by
+  refine ⟨fun i j hij => ?_, fun i j k hij hik hjk => ?_⟩
+  · rw [state_cov w p1 p2 i j hij]
+    simp only [Moments.cov, Moments.cov2, Moments.mean, Moments.pair, Moments.mix]
+    ring
+  · rw [central_raw (twoState_mass w p1 p2)]
+    simp only [Moments.cum3, state_mean, state_pair w p1 p2 _ _ hij, state_pair w p1 p2 _ _ hik, state_pair w p1 p2 _ _ hjk,
+      state_triple w p1 p2 i j k hij hik hjk, Moments.mean, Moments.pair, Moments.triple, Moments.mix]
+    ring
+
 end RnaCone

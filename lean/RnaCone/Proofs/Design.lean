@@ -1,8 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import RnaCone.Defs.Model
-public import RnaCone.Defs.Program
+public import RnaCone.Defs
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Topology.Order.IntermediateValue
@@ -295,5 +294,12 @@ theorem thm3_12_optimum_proved (q Lact m : ℝ) (hq : 0 < q ∧ q < 1) (hL : 0 <
   · rw [min_eq_right hmM] at hne ⊢
     have hlt : μ < m := lt_of_le_of_ne hμ.2 hne
     exact snr_phi_lt_of_le_peak hμ.1 hlt ((le_div_iff₀ hK).mp hmM)
+
+theorem thm3_12_trunc_root_proved (a : ℝ) (ha : 0 < a ∧ a ≤ 1) (n : ℝ) (hn : 0 < n) (τ : ℝ) (hτ : 0 < τ ∧ τ < 1) :
+    ∃ μt ∈ Set.Ioo 0 a, n * klBern a μt = Real.log (1 / τ) ∧ (∀ y ∈ Set.Ioo 0 a, n * klBern a y = Real.log (1 / τ) → y = μt) ∧
+      ∀ μ ∈ Set.Ioo 0 a, (Real.exp (-(n * klBern a μ)) ≤ τ ↔ μ ≤ μt) := by
+  obtain ⟨μt, ⟨h1, h2, h3⟩, -⟩ := thm3_12_trunc_proved a ha n hn τ hτ
+  refine ⟨μt, h1, h2, fun y hy he => ?_, h3⟩
+  exact (thm3_12_kl_proved a ha).1.injOn hy h1 (mul_left_cancel₀ hn.ne' (he.trans h2.symm))
 
 end RnaCone

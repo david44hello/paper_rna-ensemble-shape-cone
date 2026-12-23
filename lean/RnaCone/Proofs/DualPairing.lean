@@ -2,7 +2,7 @@
 module
 
 
-public import RnaCone.Defs.Dual
+public import RnaCone.Defs
 public import Mathlib.Analysis.Matrix.Order
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith

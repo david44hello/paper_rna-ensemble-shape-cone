@@ -1,22 +1,30 @@
-# Lean proofs: conic identifiability, background and truncation debiasing, and higher-order invariants for single-molecule RNA probing
+# Lean 4 formalization: Math Exposes How One RNA Shape Can Fake Several States
 
 The paper's link is on the [front page of this repository](https://github.com/david44hello/paper_rna-ensemble-shape-cone).
 
-This folder proves in Lean 4, with Lean's mathematical library, the mathematical results of Section 3 of the paper: the conic containment of Theorem 3.1 under any dose law and multiplicative read-through, the strong duality and the calibration of the conic test in Theorem 3.2 and Remark 3.3, the exact background inversion and the pre-RT bounds of Theorem 3.4, the truncation bias, its limits and the leave-two-out correction of Theorem 3.5, the Laplace-frailty obstruction of Theorem 3.7, the reactivity-blindness twins and the triple-cumulant occupancy invariant of Theorems 3.8 and 3.9 with Corollaries 3.10 and 3.11, and the exact optimization of Theorem 3.12. They are proved from Lean's three standard axioms, with no other axiom, no cited result and no computer check assumed. The asymptotic surrogate expansions of Theorem 3.12 and the statistical and experimental Sections 4 and 5 are not formalized here.
+This folder proves the theorems, corollaries and the containment remark of Section 3 of the paper. The subject is single-molecule chemical probing of RNA: a read is a vector of mutation calls, and the question is what the covariances and third moments of the calls say about the number of shapes of the molecule.
 
-What is proved, and what is outside the formalization: [WHAT_TO_READ.md](WHAT_TO_READ.md).
+- **Theorems 3.1 and 3.2.** A rigid RNA, under any dose law and any positive read-through probabilities, has a covariance matrix in a doubly nonnegative cone with variance caps. The semidefinite program for this cone has strong duality for positive caps and standard errors. If the confidence box covers the true values with probability $1-\alpha$, the test rejects a rigid RNA with probability at most $\alpha$. If a filter discards the fraction $\tau$ of the reads, each covariance of the kept reads differs from the original one divided by $1-\tau$ by at most $\tau(1+\tau)/(1-\tau)$.
+- **Theorem 3.4.** Background errors that are independent of the chemistry among the surviving reads are removed exactly with a control library that has the same background law, whatever the correlations between them, on every set of sites that is free of background errors with positive probability. For errors that arise before reverse transcription there are explicit bounds.
+- **Theorem 3.5.** At a fixed dose, keeping only reads with at least two mutations makes the covariance of any two different sites strictly negative if there are at least three sites and every rate is strictly between 0 and 1. Leaving the two sites out of the count restores nonnegative covariances for a rigid RNA under any dose law.
+- **Theorem 3.7.** If every adduct is read through, the zero-mutation probabilities of a rigid RNA are values of one Laplace transform. Then a positive covariance of one pair together with a zero covariance of another reactive pair is impossible.
+- **Theorems 3.8 and 3.9, Corollaries 3.10 and 3.11.** Means and pair covariances do not determine the fraction of a two-state switch. At a uniform dose a ratio of third and second moments of three disjoint blocks determines it up to relabeling, if each block has a nonzero weighted contrast. A spread of the dose multiplies the ratio by a factor $\ge 1$ in the linear regime with mean-orthogonal weights. For a two-state switch at a uniform dose the product of the three bridges between disjoint blocks is nonnegative.
+- **Theorem 3.12.** The leading variance and signal of the third-order statistic at small modification rates, the unique best rate for the resulting surrogate if the relative contrast is positive and the state fraction is not 1/2, and two scaling laws for larger probing panels.
+
+**What is assumed.** No result of others and no custom axiom. Each theorem has the conditions of the paper. [CLAIM_MAP.tsv](CLAIM_MAP.tsv) lists them, and [AUDIT_NOTES.md](AUDIT_NOTES.md) explains where a condition of the paper had to be made precise.
+
+All proofs use only Lean's three standard axioms. The one file with open proofs is `RnaConeChallenge.lean`. It states the compared theorems for an independent check with `lake comparator`. Start with [WHAT_TO_READ.md](WHAT_TO_READ.md).
 
 ## How to verify
 
-1. Install Lean's toolchain manager `elan`: <https://lean-lang.org/install/>.
-2. In this folder, run
+Install Lean 4 with `elan` and run, in this folder:
 
-       bash scripts/check.sh
+```bash
+./scripts/check.sh
+```
 
-   It fetches the compiled Mathlib library, builds every proof, checks the hashes of the frozen statement files, and compares the axioms that Lean reports for each theorem with [AUDIT.md](AUDIT.md). It ends with these lines:
+The last line must be `PASS Build, source scan and mapped declaration audit.` The script scans the sources, builds the library and `RnaConeSolution`, and compares the axiom reports of the declarations in `CLAIM_MAP.tsv` with `AUDIT.md`. It does not build `RnaConeChallenge`. The comparator checks that file separately.
 
-       Audited 57 distinct declarations across 58 mapped rows (10 unmapped).
-       PASS Published AUDIT.md matches the permitted axiom reports.
-       PASS Build, source scan and mapped declaration audit.
+The library depends on Mathlib only.
 
-Copyright (C) Dave Goel 2026–now. Licensed under the Apache License 2.0; see [LICENSE](../LICENSE).
+Copyright (C) Dave Goel 2026–now. Licensed under the Apache License 2.0; see `../LICENSE`.

@@ -2,7 +2,7 @@
 module
 
 public import RnaCone.Proofs.ReadTruncation
-public import RnaCone.Defs.Extra
+public import RnaCone.Defs
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity

@@ -112,11 +112,30 @@ theorem thm3_5_inclusive_cap_proved (p : Fin L → ℝ) (hp : ∀ l, 0 < p l ∧
   exact cap_sign _ _ _ _ _ (hp i) (hp j) (band_nonneg p hp T m₀ (t+2)) hmid
     (band_nonneg p hp T m₀ t) (by rw [mul_comm]; exact band_strict p hp T m₀ t hm ht)
 
-theorem thm3_5_inclusive_cap_boundary_proved (p : Fin L → ℝ) (i j : Fin L) (hij : i ≠ j) (m₀ : ℕ) :
-    condCov (prodBern p) (Finset.univ.filter fun x =>
-      m₀ ≤ hits x ((Finset.univ.erase i).erase j) ∧ hits x Finset.univ ≤ m₀) i j = 0 := by
+theorem thm3_5_inclusive_cap_boundary_proved (p : Fin L → ℝ) (hp : ∀ l, 0 < p l ∧ p l < 1) (i j : Fin L) (hij : i ≠ j)
+    (m₀ : ℕ) (hm₀ : m₀ + 2 ≤ L) :
+    0 < massOf (prodBern p) (Finset.univ.filter fun x =>
+        m₀ ≤ hits x ((Finset.univ.erase i).erase j) ∧ hits x Finset.univ ≤ m₀) ∧
+      condCov (prodBern p) (Finset.univ.filter fun x =>
+        m₀ ≤ hits x ((Finset.univ.erase i).erase j) ∧ hits x Finset.univ ≤ m₀) i j = 0 := by
   let A := univ.filter fun x =>
     m₀ ≤ hits x ((univ.erase i).erase j) ∧ hits x univ ≤ m₀
+  have hprod (x : Fin L → Bool) : 0 < prodBern p x :=
+    prod_pos fun l _ => by split_ifs; exacts [(hp l).1, sub_pos.mpr (hp l).2]
+  -- a read with exactly `m₀` mutated sites away from the focal pair
+  have hcard : m₀ ≤ ((univ.erase i).erase j).card := by
+    rw [card_erase_of_mem (mem_erase.mpr ⟨hij.symm, mem_univ j⟩), card_erase_of_mem (mem_univ i), card_univ, Fintype.card_fin]
+    omega
+  obtain ⟨T, hT, hTc⟩ := exists_subset_card_eq hcard
+  have hh (S : Finset (Fin L)) (hS : T ⊆ S) : hits (fun l => decide (l ∈ T)) S = m₀ := by
+    rw [hits, ← hTc]
+    congr 1
+    ext l
+    simp only [mem_filter, decide_eq_true_eq]
+    exact ⟨fun h => h.2, fun h => ⟨hS h, h⟩⟩
+  refine ⟨sum_pos' (fun x _ => (hprod x).le) ⟨fun l => decide (l ∈ T), mem_filter.mpr ⟨mem_univ _, ?_, ?_⟩, hprod _⟩, ?_⟩
+  · exact (hh _ hT).ge
+  · exact (hh _ (subset_univ T)).le
   have hzero (x) (hx : x ∈ A) : ind (x i) = 0 := by
     obtain ⟨hl, hr⟩ := (mem_filter.mp hx).2
     rw [hits_split x i j hij, hits_pair_nat x i j hij] at hr

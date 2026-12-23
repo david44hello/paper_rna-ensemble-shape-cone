@@ -1,8 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import RnaCone.Defs.Model
-public import RnaCone.Defs.Extra
+public import RnaCone.Defs
 public import Mathlib.MeasureTheory.Integral.Prod
 public import Mathlib.MeasureTheory.Integral.IntegrableOn
 public import Mathlib.Algebra.Order.Star.Real
@@ -505,7 +504,7 @@ theorem thm3_5_l2o_observed_pre_proved (ν : Measure ℝ≥0) [IsProbabilityMeas
     (hk : ∀ i, 0 ≤ k i) (hq : ∀ i, 0 < q i ∧ q i ≤ 1) (he : ∀ i, 0 ≤ e i ∧ e i ≤ 1)
     (i j : Fin L) (hij : i ≠ j) (A : Finset (Fin L → Bool))
     (hA : ∀ x y : Fin L → Bool, (∀ l, l ≠ i → l ≠ j → x l = y l) → (x ∈ A ↔ y ∈ A))
-    (hpos : 0 < massOf (obsPreMass ν k q e) A) :
+    (_hpos : 0 < massOf (obsPreMass ν k q e) A) :
     0 ≤ condCov (obsPreMass ν k q e) A i j := by
   rw [pre_eq]
   exact engine (pre_hyp k q e hk hq he) ν i j hij A (flip_inv_i hA) (flip_inv_j hA)
@@ -516,7 +515,7 @@ theorem thm3_5_l2o_observed_post_proved (ν : Measure ℝ≥0) [IsProbabilityMea
     (hk : ∀ i, 0 ≤ k i) (hq : ∀ i, 0 < q i ∧ q i ≤ 1) (he : ∀ i, 0 ≤ e i ∧ e i ≤ 1)
     (i j : Fin L) (hij : i ≠ j) (A : Finset (Fin L → Bool))
     (hA : ∀ x y : Fin L → Bool, (∀ l, l ≠ i → l ≠ j → x l = y l) → (x ∈ A ↔ y ∈ A))
-    (hpos : 0 < massOf (obsPostMass ν k q e) A) :
+    (_hpos : 0 < massOf (obsPostMass ν k q e) A) :
     0 ≤ condCov (obsPostMass ν k q e) A i j := by
   rw [post_eq]
   exact engine (post_hyp k q e hk hq he) ν i j hij A (flip_inv_i hA) (flip_inv_j hA)

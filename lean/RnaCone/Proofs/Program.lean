@@ -1,8 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import RnaCone.Defs.Model
-public import RnaCone.Defs.Program
+public import RnaCone.Defs
 public import Mathlib.Probability.ConditionalProbability
 public import Mathlib.Probability.Moments.Covariance
 public import Mathlib.Analysis.Matrix.Order
@@ -104,7 +103,7 @@ theorem thm3_2_on_coverage_proved (P : Finset (Fin L × Fin L)) (Chat sig : Fin 
 theorem thm3_2_type_one_proved {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
     [IsProbabilityMeasure μ]
     (P : Finset (Fin L × Fin L)) (Chat sig : Ω → Fin L → Fin L → ℝ) (phat sp : Ω → Fin L → ℝ)
-    (z α : ℝ) (hz : 0 ≤ z) (hα : 0 ≤ α) (p : Fin L → ℝ) (C : Fin L → Fin L → ℝ)
+    (_hsp : ∀ ω i, 0 < sp ω i) (_hsig : ∀ ω, ∀ ij ∈ P, 0 < sig ω ij.1 ij.2) (z α : ℝ) (hz : 0 ≤ z) (_hα : 0 ≤ α) (p : Fin L → ℝ) (C : Fin L → Fin L → ℝ)
     (hp : ∀ i, 0 ≤ p i ∧ p i ≤ 1)
     (hH0 : ∃ S : Matrix (Fin L) (Fin L) ℝ, InFdnn (bernCap p) S ∧
       ∀ ij ∈ P, S ij.1 ij.2 = C ij.1 ij.2)
@@ -130,7 +129,8 @@ theorem thm3_2_type_one_proved {Ω : Type*} [MeasurableSpace Ω] (μ : Measure �
 
 theorem thm3_2_union_bound_proved {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
     (P : Finset (Fin L × Fin L)) (Chat sig : Ω → Fin L → Fin L → ℝ) (phat sp : Ω → Fin L → ℝ)
-    (z₀ z' α₀ α' : ℝ) (hz₀ : 0 ≤ z₀) (hz' : 0 ≤ z') (p : Fin L → ℝ) (C : Fin L → Fin L → ℝ)
+    (_hsp : ∀ ω i, 0 < sp ω i) (_hsig : ∀ ω, ∀ ij ∈ P, 0 < sig ω ij.1 ij.2) (z₀ z' α₀ α' : ℝ) (_hz₀ : 0 ≤ z₀) (hz' : 0 ≤ z') (p : Fin L → ℝ)
+    (C : Fin L → Fin L → ℝ)
     (hp : ∀ i, 0 ≤ p i ∧ p i ≤ 1)
     (hH0 : ∃ S : Matrix (Fin L) (Fin L) ℝ, InFdnn (bernCap p) S ∧
       ∀ ij ∈ P, S ij.1 ij.2 = C ij.1 ij.2)

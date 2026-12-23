@@ -1,9 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import RnaCone.Defs.Model
-public import RnaCone.Defs.Program
-public import RnaCone.Defs.Extra
+public import RnaCone.Defs
 
 /-!
 # Remark 3.3: the diagonal completion and the orthant statistic

@@ -1,42 +1,30 @@
 # Math Exposes How One RNA Shape Can Fake Several States
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Release:** `v1` (December 17, 2026)
+**Version:** `v2` (2026-12-23)  
+**Permanent record:** https://mathpreprints.org/IONAG.GUDQY  
+**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25457067  
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25327591
 
-This repository contains the frozen manuscript (`v1`), public LaTeX source with figures and bibliography, and Lean 4 formalization companion (`lean/` and `comparator/`) for *Math Exposes How One RNA Shape Can Fake Several States*.
+## Abstract
 
-## Summary
+Single-molecule chemical probing of RNA (DMS-MaPseq and SHAPE-MaP) is widely used to detect alternative RNA conformations, but three effects can make one rigid structure look like several (variation of reagent dose between molecules, background errors masked by chemical adducts, and archival removal of reads with fewer than two mutations), and pairwise statistics cannot tell how much of each state is present. We prove that every rigid structure, under any dose distribution and any multiplicative reverse-transcription read-through, has a covariance matrix in an explicit doubly nonnegative cone, and we give strong-duality semidefinite tests calibrated over joint confidence boxes. An exact survival-ratio inversion removes arbitrarily correlated post-reverse-transcription background errors. At fixed dose, archival read filtering forces strictly negative covariances whenever at least three sites react, and leave-two-out conditioning restores nonnegativity. We also prove a Laplace-transform obstruction that separates local unfolding from dose variation, show that pairwise data cannot pin down a two-state population fraction, and give a scale-free third-order invariant that recovers the two-state occupancy at uniform dose up to relabeling, a rank-one sign test, and design rules for multi-reagent probing. In 100 hostile rigid-structure simulations the tests make no false calls, while standard two-component mixture fitting reports a spurious second state in all 40 cases tested. On public data they flag heterogeneity in all 11 treated adenine-riboswitch libraries analyzed and in HIV-1 RRE RNA in living T cells. Across 133 deep windows from five transcriptome-wide archives, leave-two-out conditioning cuts flagged windows from 123 to 34, of which 29 lie in one ATP-depleted human sample whose cause remains unresolved.
 
-Single-molecule chemical probing of RNA (DMS-MaPseq and SHAPE-MaP) is widely used to detect alternative RNA conformations, yet reagent dose heterogeneity across molecules, multiplicative masking of correlated background errors, and archival left-truncation (`≥ 2` mutations) can each make one rigid RNA structure appear multi-state, while pairwise statistics alone cannot identify two-state population fractions. We prove that every rigid structure under any dose distribution and any multiplicative reverse-transcription read-through lies in an explicit variance-capped doubly nonnegative covariance cone with strong-duality semidefinite tests; derive an exact all-order survival-ratio inversion for correlated post-RT background errors; prove strict negative bias under archival left-truncation at fixed dose for `≥ 3` reactive sites alongside Leave-Two-Out conditioning restoring nonnegativity; establish a Laplace-transform obstruction separating local unfolding from dose variation; and give a scale-free third-order invariant recovering two-state occupancy at uniform dose, a rank-one sign test, and multi-reagent design rules. In `100` hostile rigid-structure simulations, the tests make no false calls (where standard two-component mixture fitting reports a spurious second state in all `40` cases tested); on public data they flag heterogeneity in all `11` treated adenine-riboswitch libraries analyzed and in HIV-1 RRE RNA in living T cells; and across `133` deep windows from five transcriptome-wide archives, leave-two-out conditioning cuts flagged archival windows from `123` to `34`, of which `29` lie in one ATP-depleted human sample whose cause remains unresolved.
+## Lean 4 Verification
 
-## Repository Contents
+Lean 4 source: https://github.com/david44hello/paper_rna-ensemble-shape-cone/tree/v2/lean (checked with lake comparator using nanoda 0.4.32; registered on Palomar at https://palomar-registry.org/entry?id=PALOMAR-2026-12-23-000134&version=1). All 86 compared statements (the read laws of Section 2, Theorems 3.1, 3.2, 3.4, 3.5, 3.7, 3.8, 3.9 and 3.12, Corollaries 3.10 and 3.11, and the containments of Remark 3.3) are proved unconditionally using only Lean's three standard axioms. How close the exponential surrogate in Theorem 3.12 is to the exact survival, Remark 3.6, the folding free energy in Theorem 3.9, the sentence on "no universal sign" in Corollary 3.10, and Sections 4 to 7 (procedures, simulations and data) are not formalized in Lean.
 
-| Path | Description |
-| --- | --- |
-| `paper/rna_ensemble_shape_cone_v1.pdf` | Frozen `v1` manuscript PDF (30 pages) |
-| `paper/rna_ensemble_shape_cone.tex` | Public LaTeX source for `v1` |
-| `paper/references.bib` | BibTeX bibliography for `v1` |
-| `paper/figures/` | Four publication figure PDFs (`fig1_controls_and_psd_separation.pdf`, `fig2_add_titration_and_q3.pdf`, `fig3_draco_l2o_spectrum.pdf`, `fig4_hiv1_rre_and_codesign.pdf`) |
-| `lean/` | Pure-Mathlib Lean 4 (`v4.35.0`) formalization (`57` mapped declarations across `38` `.lean` files, `0` custom axioms, `0` cited axioms) |
-| `comparator/` | Sandboxed `lake comparator` challenge file (`Challenge.lean`), configuration (`comparator.json`), and verification guide (`nanoda 0.4.32`) |
-| `SHA256SUMS` | SHA-256 checksums for the manuscript, source, bibliography, figures, repository metadata, and frozen statement digest |
+## Contents
 
-## Lean 4 Verification Scope
+- `paper/rna_ensemble_shape_cone_v2.pdf`: the paper (v2, 30 pages).
+- `paper/rna_ensemble_shape_cone_v2.tex`: its LaTeX source.
+- `paper/figures/fig1_controls_and_psd_separation.pdf, paper/figures/fig2_add_titration_and_q3.pdf, paper/figures/fig3_draco_l2o_spectrum.pdf, paper/figures/fig4_hiv1_rre_and_codesign.pdf`: the figures.
+- `lean/`: the Lean 4 formalization.
+- `SHA256SUMS`: checksums of the files.
 
-- **Scope (`57` declarations across `58` mapped rows, `0` custom axioms, `0` cited axioms; `7` rows explicitly not formalized + `3` not counted remain in paper):** The conic results of Theorems 3.1 and 3.2 and Remark 3.3, the inversion and error bounds of Theorem 3.4, the truncation formulas, limits, and covariance signs of Theorem 3.5, the transform results of Theorem 3.7, the population identities and bounds of Theorems 3.8 and 3.9 and Corollaries 3.10 and 3.11, and the threshold and interval optimum of Theorem 3.12 are proved in Lean 4 (`v4.35.0`, Mathlib `v4.35.0`) from Lean's three standard axioms alone (`propext`, `Classical.choice`, `Quot.sound`) and checked with `lake comparator` using `nanoda 0.4.32`. Explicitly outside the formalization (`7` rows) are the first-order sparse expansion in Theorem 3.4(2)(b), four existence/counterexample remarks in Theorems 3.5 and 3.11, the free-energy physics and sample splitting of Theorem 3.9, and the variance surrogate and scaling regimes of Theorem 3.12; Sections 4–5 statistical procedures and data analyses and Section 7 open questions and conjecture are not counted. See [`lean/README.md`](lean/README.md), [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv), [`lean/WHAT_TO_READ.md`](lean/WHAT_TO_READ.md), and [`comparator/README.md`](comparator/README.md) for verification instructions and theorem-by-theorem mappings.
-
-## How to Verify
-
-From the repository root:
-
-```bash
-sha256sum -c lean/FROZEN_STATEMENTS_SHA256SUMS
-(cd lean && bash scripts/check.sh)
-```
-
-For the sandboxed comparator check, see [`comparator/README.md`](comparator/README.md).
+Earlier versions remain available at their tags.
 
 ## License
 
-- Manuscript (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
-- Lean 4 formalization companion, comparator configuration, and repository documentation (`lean/`, `comparator/`, and root documentation): Copyright (C) Dave Goel 2026–now. Licensed under the Apache License, Version 2.0; see [`LICENSE`](LICENSE) and [`LICENSE-APACHE`](LICENSE-APACHE).
+- The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now, Apache License, Version 2.0.
