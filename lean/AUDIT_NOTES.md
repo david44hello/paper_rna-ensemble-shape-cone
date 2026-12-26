@@ -6,7 +6,8 @@ None is assumed. The theorems have no hypothesis that stands for a published res
 
 ## Conditions that are more precise than the print
 
-1. **Theorem 3.5 (1).** `thm3_5_formula` asks that reads with at least two mutations have positive probability. A positive total rate is not enough for this: with one reactive site the event is impossible.
+1. **Theorem 3.5 (1).** `thm3_5_formula` asks that reads with at least two mutations have positive probability. A positive total rate is not enough for this: with one reactive site the event is impossible. The Poisson and diffuse limits (`thm3_5_poisson_limit`, `thm3_5_diffuse_limit`) require strictly positive coordinates throughout (cases with zero nonfocal coordinates are omitted).
+2. **Theorem 3.5 (3), full-event specialization.** `thm3_5_dose_identity` states the general conditional identity for any event of positive probability that does not look at the two focal sites, taking positive event probability as a hypothesis; it does not separately derive positivity of total surviving mass for the full-event specialization (the main Theorem 3.1 containment and Theorem 3.2 calibration results are unaffected, with positive box half-width `z > 0` in Theorem 3.2(1)).
 2. **Theorem 3.7 (2).** The pair with the zero covariance must be reactive (`thm3_7_exit`). Two sites that never react have the covariance 0 in every rigid RNA.
 3. **Theorem 3.7 (3).** The last node of a finite grid must be at least $d_{\max}-\Delta d/2$ (`thm3_7_finite_grid`), and the same holds for the rates. Otherwise the largest dose is too far from the grid.
 4. **Theorem 3.8.** The feasible fractions $w'$ are one closed interval around $w$ for the sign $+$, and its reflection $w'\mapsto 1-w'$ for the sign $-$ (`thm3_8_all_twins`). The label swap $w'=1-w$ lies in the second one.

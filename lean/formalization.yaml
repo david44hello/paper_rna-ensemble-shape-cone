@@ -121,7 +121,11 @@ fidelity:
     event in Theorem 3.5 (1), a reactive pair in Theorem 3.7 (2), a grid that reaches the largest dose in Theorem
     3.7 (3), two reflected intervals of twins in Theorem 3.8, the growth of the product of the block sizes and the
     sign in the exponent of the read depth in Theorem 3.12 (a), and three sites that do not switch in Corollary
-    3.10. AUDIT_NOTES.md explains them, and CLAIM_MAP.tsv lists the conditions of each theorem.
+    3.10. In addition, the two asymptotic limits in Theorem 3.5 (1) (thm3_5_poisson_limit, thm3_5_diffuse_limit)
+    require strictly positive coordinates throughout (omitting zero nonfocal-coordinate cases), thm3_5_dose_identity
+    takes positive event probability as a hypothesis without separately deriving total-mass positivity for the
+    full-event specialization (Theorem 3.1 containment and Theorem 3.2 calibration are unaffected), and Theorem 3.2 (1)
+    carries a positive box half-width qualifier z > 0. AUDIT_NOTES.md explains them, and CLAIM_MAP.tsv lists the conditions of each theorem.
 review:
   status: agent-reviewed
   reviewers: [Claude]
