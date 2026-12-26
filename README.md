@@ -1,10 +1,11 @@
 # Math Exposes How One RNA Shape Can Fake Several States
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v2` (2026-12-23)  
+**Version:** `v3` (2026-12-26)  
 **Permanent record:** https://mathpreprints.org/IONAG.GUDQY  
-**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25457067  
-**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25327591
+**Preprint (Zenodo, v3):** https://doi.org/10.5281/zenodo.25663225  
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25327591  
+**Hexagon Math:** https://hexagonmath.org/2612.06700
 
 ## Abstract
 
@@ -20,10 +21,14 @@ The 86 Lean statements were checked with `lake comparator` and nanoda 0.4.32. Se
 
 In Theorem 3.2(1), the positive-width condition concerns the clipped intervals. The calibration bound allows `z = 0`. How close the exponential surrogate in Theorem 3.12 is to the exact survival, Remark 3.6, the folding free energy in Theorem 3.9, the sentence on "no universal sign" in Corollary 3.10, and Sections 4 to 7 (procedures, simulations and data) are not formalized in Lean.
 
+Theorem numbers as in version 3 of the paper.
+
+Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_rna-ensemble-shape-cone/
+
 ## Contents
 
-- `paper/rna_ensemble_shape_cone_v2.pdf`: the paper (v2, 30 pages).
-- `paper/rna_ensemble_shape_cone_v2.tex`: its LaTeX source.
+- `paper/rna_ensemble_shape_cone_v3.pdf`: the paper (v3, 30 pages).
+- `paper/rna_ensemble_shape_cone_v3.tex`: its LaTeX source.
 - `paper/figures/fig1_controls_and_psd_separation.pdf, paper/figures/fig2_add_titration_and_q3.pdf, paper/figures/fig3_draco_l2o_spectrum.pdf, paper/figures/fig4_hiv1_rre_and_codesign.pdf`: the figures.
 - `lean/`: the Lean 4 formalization.
 - `SHA256SUMS`: checksums of the files.
@@ -33,14 +38,14 @@ Earlier versions remain available at their tags.
 ## License
 
 - The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
-- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now, Apache License, Version 2.0.
+- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now. Apache License, Version 2.0.
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
-- **`v2`** — [`timestamps/v2/TIMESTAMP_PROOF.md`](timestamps/v2/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v2/SHA256SUMS.txt`](timestamps/v2/SHA256SUMS.txt) (64 files: PDF, source archive, lean/) | RFC 3161 (DigiCert): `2026-12-23 11:36:13 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981310** (`2026-12-23 13:40:58 UTC`)
+- **`v2`** — [`timestamps/v2/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_rna-ensemble-shape-cone/blob/main/timestamps/v2/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v2/SHA256SUMS.txt`](https://github.com/david44hello/paper_rna-ensemble-shape-cone/blob/main/timestamps/v2/SHA256SUMS.txt) (64 files: PDF, source archive, lean/) | RFC 3161 (DigiCert): `2026-12-23 11:36:13 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981310** (`2026-12-23 13:40:58 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 
